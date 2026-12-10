@@ -259,6 +259,8 @@ func _one_room(id: String) -> void:
 	var one_sided := 0
 	for mi in meshes:
 		var mesh := (mi as MeshInstance3D).mesh
+		if mesh == null:
+			continue   # a VRButton's WidgetOutline has none until it is outlined (RetroXR, December 2026)
 		for i in mesh.get_surface_count():
 			var mat := mesh.surface_get_material(i) as BaseMaterial3D
 			if mat != null and mat.cull_mode != BaseMaterial3D.CULL_DISABLED:
