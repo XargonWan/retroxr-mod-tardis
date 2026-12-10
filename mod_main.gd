@@ -4,7 +4,8 @@
 ## (the 10th Doctor's by default, then the 2nd, 3rd, 4th, 5th, 11th, 12th and 13th). The TARDIS,
 ## console rooms and the rest come later.
 ##
-## Also the TARDIS exterior: summoned by the screwdriver, and on the SPAWN menu's Objects tab too.
+## Also the TARDIS exterior: summoned by the screwdriver and by nothing else. It is registered with no menu row, so it is
+## saved and restored like any object but is not on the SPAWN menu (an object with no `menu` is not listed there).
 ##
 ## The type strings are written into save slots; each is permanent once anyone has used it. They
 ## come from screwdriver_models.gd.
@@ -25,7 +26,8 @@ func register(api: ModApi) -> void:
 	api.log_line("registering; console rooms: %s" % str(ConsoleRooms.ids()))
 	# One screwdriver; the Doctors are its colours (hold its row to choose).
 	api.register_object(Models.TYPE, Models.SCENE, {"label": Models.LABEL, "variants": Models.variant_rows()})
-	api.register_object(TARDIS_TYPE, TARDIS_SCENE, {"label": "TARDIS"})
+	# No menu row on purpose: a TARDIS comes only when the screwdriver calls it (TardisSummon.summon loads the scene itself).
+	api.register_object(TARDIS_TYPE, TARDIS_SCENE)
 	# One console room per interior. They are "secret": reached by the TARDIS door and not meant for the
 	# SCENE tab, so `hidden` is asked for (a RetroXR that does not know it ignores it and lists them).
 	# has_slots: what the player puts in one is saved and restored like in any room.

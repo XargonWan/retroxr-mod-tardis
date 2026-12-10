@@ -79,7 +79,7 @@ is kept like an arcade cabinet (saved in the room's slot, back where you left it
 screwdriver on it for a second, aimed at its middle, and it takes off. Take it by holding the grab on it for a second; aim at the floor and a
 yellow rectangle shows where it will stand; let go and it vanishes and lands again there. Open its door (in a headset with a RetroXR that has doors that open: take the handle, turn it and pull; otherwise point the laser at it and press the trigger or A / X; on a desktop, click) and you go in. Press its door
 (trigger in VR, click on a desktop): it opens a crack and shuts, and what you see in the opening is a white light, and then you are in the console room. The white of its windows and of the lettering is lit (a medium glow, as the lantern's light above). Delete it (the bin, the item menu, the SCENE tab) and it takes off, with the sound and the blinking, and is then gone for good. It lands about 3 m ahead of you when there is room, and as near to that as the room allows when there is not.
-It is also on SPAWN > Objects as "TARDIS".
+It is not on the SPAWN menu: only the screwdriver calls it.
 
 THE CONSOLE ROOMS. Two, and the 1st Doctor's is the default: a bright white octagonal room, 9 m between its walls,
 white roundels, a pale green hexagonal console under a clear rotor tube, a coat stand, the door a blue-grey panel
