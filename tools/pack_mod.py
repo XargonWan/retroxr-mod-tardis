@@ -5,7 +5,7 @@
   python3 tools/pack_mod.py --out some/where.zip
   python3 tools/pack_mod.py --version 0.19.0      # the release workflow: the version computed from the commits
 
-It mirrors RetroXR/Tools/mods/pack_mod.gd, which needs a whole RetroXR checkout and a Godot binary: a pack is
+It mirrors RetroXR/DevTools/mods/pack_mod.gd, which needs a whole RetroXR checkout and a Godot binary: a pack is
 source files only (.gd, .tscn, .json, .png and the like, the same list), laid out as mods/<id>/... and read back
 before this exits. The rules that matter, from the loader:
 
