@@ -22,6 +22,16 @@ var leaf: Node3D = null
 var opener: Node3D = null
 var closed := false
 var angle := 0.0
+## The parts a hand takes (RetroXR's VRDoor has a `knob` and a `hinge`, both Area3Ds on the pointable layer).
+var knob := Area3D.new()
+var hinge := Area3D.new()
+
+
+func _init() -> void:
+	knob.collision_layer = 1 << 20
+	hinge.collision_layer = 1 << 20
+	add_child(knob)
+	add_child(hinge)
 
 
 func dress_leaf(node: Node3D) -> void:

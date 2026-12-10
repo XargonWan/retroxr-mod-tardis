@@ -349,6 +349,7 @@ func _begin(new_state: State, seconds: float, sound: String) -> void:
 	_duration = seconds
 	enabled = false
 	freeze = true
+	_set_door_live(false)
 	_show_parts(alpha_at(0.0, seconds, new_state == State.MATERIALIZING), false)
 	_debug_next = 0.0
 	_debug("begin")
@@ -397,6 +398,7 @@ func advance(delta: float) -> void:
 		enabled = true
 		freeze = false
 		_show_parts(1.0, true)
+		_set_door_live(true)
 		materialized.emit()
 	else:
 		gone.emit()
@@ -636,7 +638,37 @@ func _build_vr_door() -> bool:
 	door.call("dress_opener", grab)
 	door.connect("unlatched", _on_door_unlatched)
 	door.connect("door_changed", _on_door_changed)
+	_set_door_live(state == State.SOLID)
 	return true
+
+
+## What the door's handle (and hinge, and a crash bar) layer and watch for when they are in play, kept while they are out of it.
+const META_DOOR_LAYER := &"xargon_tardis_layer"
+
+## The handle is taken in a hand, turned and pulled only while the TARDIS is SOLID: not while it blinks in (or out), when it is a
+## ghost and nothing there can be held. Off, the VRDoor's parts leave the pointable layer (a laser would go on clicking them),
+## stop watching for a hand, and PokeWake does not switch them back on; on, they get their layer back as it was.
+func _set_door_live(on: bool) -> void:
+	if _vr_door == null or not is_instance_valid(_vr_door):
+		return
+	for part: Variant in [_vr_door.get("knob"), _vr_door.get("hinge"), _vr_door.get("bar")]:
+		var area := part as Area3D
+		if area == null or not is_instance_valid(area):
+			continue
+		if on:
+			if area.has_meta(META_DOOR_LAYER):
+				area.collision_layer = int(area.get_meta(META_DOOR_LAYER))
+				area.remove_meta(META_DOOR_LAYER)
+			area.remove_meta(&"poke_wake_off")
+			area.set_deferred("monitoring", true)
+			area.set_process(true)
+		else:
+			if not area.has_meta(META_DOOR_LAYER):
+				area.set_meta(META_DOOR_LAYER, area.collision_layer)
+			area.collision_layer = 0
+			area.set_meta(&"poke_wake_off", true)
+			area.set_deferred("monitoring", false)
+	print("[xargon.tardis] door handle %s" % ("live" if on else "out of reach while it is not solid"))
 
 
 ## The latch let go (the handle turned, or the door pressed): it creaks, and what is inside shows.

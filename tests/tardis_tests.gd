@@ -16,7 +16,7 @@ const SCREWDRIVER_SCENE := "res://mods/xargon.tardis/scenes/sonic_screwdriver.ts
 const Tardis := preload("res://mods/xargon.tardis/scripts/tardis.gd")
 ## The suite runs on the button door unless a case says otherwise: a RetroXR that has VRDoor would hang the leaf on one.
 const NO_VR_DOOR := "res://nothing/vr_door.gd"
-const EXPECTED_CASES := 95
+const EXPECTED_CASES := 98
 
 var _cases := 0
 var _failed := 0
@@ -202,6 +202,15 @@ func _vr_door() -> void:
 	_check(fake != null and t.get_node_or_null("DoorButton") == null and (fake.knob_position as Vector2).is_equal_approx(Vector2(0.032 - fake.position.x, 1.145 - fake.position.y)),
 		"with a VRDoor there is no button over the front, and the handle is where the model's is")
 	_check(fake != null and float(fake.unlatch_turn) <= 0.15, "a pull handle lets the latch go on a few degrees of twist, not VRDoor's 36: %s" % [fake.unlatch_turn if fake != null else "none"])
+	# While it blinks in the handle is out of reach (the layer, the watch for a hand, PokeWake), and it is back as it was once solid.
+	t.materialize()
+	_check(fake.knob.collision_layer == 0 and fake.hinge.collision_layer == 0 and fake.knob.has_meta(&"poke_wake_off"),
+		"materialising: the door's handle and hinge are off the pointable layer and cannot be taken: %d, %d" % [fake.knob.collision_layer, fake.hinge.collision_layer])
+	t.advance(Tardis.MATERIALIZE_SECONDS * 0.5)
+	_check(fake.knob.collision_layer == 0, "halfway in it is still out of reach")
+	t.advance(Tardis.MATERIALIZE_SECONDS)
+	_check(t.state == Tardis.State.SOLID and fake.knob.collision_layer == (1 << 20) and fake.hinge.collision_layer == (1 << 20) and not fake.knob.has_meta(&"poke_wake_off"),
+		"solid: the handle can be taken again, on the layer it had: %d" % fake.knob.collision_layer)
 	var went: Array = []
 	t.travel_handler = func() -> void: went.append(true)
 	var used: Array = []
