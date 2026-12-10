@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="Script" path="res://mods/xenu.tardis/scripts/sonic_screwdriver.gd" id="1_driver"]
+[ext_resource type="Script" path="res://mods/xargon.tardis/scripts/sonic_screwdriver.gd" id="1_driver"]
 [ext_resource type="Script" path="res://Scripts/Objects/highlights/pickable_highlight.gd" id="2_highlight"]
 
 ; A 17 cm capsule along the screwdriver's length (Z), centred between its base (+0.065) and its tip

@@ -16,17 +16,17 @@
 ## in any room with slots.
 extends Node3D
 
-const Assets := preload("res://mods/xenu.tardis/scripts/mod_assets.gd")
-const ConsoleRooms := preload("res://mods/xenu.tardis/scripts/console_rooms.gd")
-const Travel := preload("res://mods/xenu.tardis/scripts/tardis_travel.gd")
-const Settings := preload("res://mods/xenu.tardis/scripts/tardis_settings.gd")
-const Exteriors := preload("res://mods/xenu.tardis/scripts/tardis_exteriors.gd")
-const Look := preload("res://mods/xenu.tardis/scripts/tardis_look.gd")
-const DoorPointer := preload("res://mods/xenu.tardis/scripts/door_pointer.gd")
-const ConsoleMenu := preload("res://mods/xenu.tardis/scripts/console_menu.gd")
-const DOOR_SOUND := "res://mods/xenu.tardis/assets/audio/tardis-door.mp3"
+const Assets := preload("res://mods/xargon.tardis/scripts/mod_assets.gd")
+const ConsoleRooms := preload("res://mods/xargon.tardis/scripts/console_rooms.gd")
+const Travel := preload("res://mods/xargon.tardis/scripts/tardis_travel.gd")
+const Settings := preload("res://mods/xargon.tardis/scripts/tardis_settings.gd")
+const Exteriors := preload("res://mods/xargon.tardis/scripts/tardis_exteriors.gd")
+const Look := preload("res://mods/xargon.tardis/scripts/tardis_look.gd")
+const DoorPointer := preload("res://mods/xargon.tardis/scripts/door_pointer.gd")
+const ConsoleMenu := preload("res://mods/xargon.tardis/scripts/console_menu.gd")
+const DOOR_SOUND := "res://mods/xargon.tardis/assets/audio/tardis-door.mp3"
 ## The hum of the inside of a TARDIS, in every console room, looping for as long as the player is in it.
-const HUM_SOUND := "res://mods/xenu.tardis/assets/audio/interior-hum.mp3"
+const HUM_SOUND := "res://mods/xargon.tardis/assets/audio/interior-hum.mp3"
 ## Its loudness as a fraction of the file's: 10% lower than it was.
 const HUM_VOLUME := 0.9
 
@@ -101,7 +101,7 @@ func _process(delta: float) -> void:
 func _build_model(glb: String) -> void:
 	model = Assets.instance_glb(glb)
 	if model == null:
-		push_warning("[xenu.tardis] cannot read %s: the console room has no model" % glb)
+		push_warning("[xargon.tardis] cannot read %s: the console room has no model" % glb)
 		model = Node3D.new()
 	model.name = "Model"
 	model.scale = Vector3.ONE * room_scale
@@ -226,7 +226,7 @@ func _build_furniture_colliders(glb: String) -> void:
 		return
 	var proxy := Assets.instance_glb(glb)
 	if proxy == null:
-		push_warning("[xenu.tardis] cannot read %s: the pillars and the console have no collision" % glb)
+		push_warning("[xargon.tardis] cannot read %s: the pillars and the console have no collision" % glb)
 		return
 	var furniture := _body("FurnitureBody")
 	# what stands in the doorway is no furniture: a hull over it blocks the pointer's ray to the door's button
@@ -262,7 +262,7 @@ func _build_solids(path: String) -> void:
 		return
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not (parsed is Dictionary):
-		push_warning("[xenu.tardis] cannot read %s: the pillars and railings can be walked through" % path)
+		push_warning("[xargon.tardis] cannot read %s: the pillars and railings can be walked through" % path)
 		return
 	var furniture := get_node_or_null("FurnitureBody") as StaticBody3D
 	if furniture == null:
@@ -288,7 +288,7 @@ func _build_seats() -> void:
 	var seat_script := load("res://Scripts/Objects/room/cockpit_seat.gd") as GDScript
 	var trigger_script := load("res://Scripts/Objects/room/seat_trigger.gd") as GDScript
 	if seat_script == null or trigger_script == null:
-		push_warning("[xenu.tardis] RetroXR has no seat scripts: the armchair cannot be sat in")
+		push_warning("[xargon.tardis] RetroXR has no seat scripts: the armchair cannot be sat in")
 		return
 	var n := 0
 	for row: Dictionary in rows:

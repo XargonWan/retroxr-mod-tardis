@@ -2,7 +2,7 @@
 ## from the player's eye, looking ahead and back, plus what the room is made of (meshes, triangles, materials, lights, the biggest
 ## textures). Needs a window; the Quest runs the mobile renderer, so also try `--rendering-method mobile`:
 ##
-##   ID=10 godot --path RetroXR --rendering-method mobile res://mods/xenu.tardis/tests/render_perf_probe.tscn
+##   ID=10 godot --path RetroXR --rendering-method mobile res://mods/xargon.tardis/tests/render_perf_probe.tscn
 ##
 ## ID is the room's table id (default: the first). Prints `[perf] ...` lines; nothing is written.
 extends Node
@@ -12,7 +12,7 @@ func _ready() -> void:
 	var id := OS.get_environment("ID")
 	if id.is_empty():
 		id = "1"
-	var row := (load("res://mods/xenu.tardis/scripts/console_rooms.gd") as GDScript).call("entry", id) as Dictionary
+	var row := (load("res://mods/xargon.tardis/scripts/console_rooms.gd") as GDScript).call("entry", id) as Dictionary
 	var root := (load(str(row["scene"])) as PackedScene).instantiate()
 	var t0 := Time.get_ticks_msec()
 	add_child(root)

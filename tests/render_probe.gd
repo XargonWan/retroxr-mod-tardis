@@ -1,10 +1,10 @@
 ## Writes two screenshots of the screwdriver in the engine, off and lit, for a human to look at.
 ## Needs a window (no --headless):
 ##
-##   OUT=/some/dir godot --path RetroXR res://mods/xenu.tardis/tests/render_probe.tscn
+##   OUT=/some/dir godot --path RetroXR res://mods/xargon.tardis/tests/render_probe.tscn
 extends Node
 
-const SCENE := "res://mods/xenu.tardis/scenes/sonic_screwdriver.tscn"
+const SCENE := "res://mods/xargon.tardis/scenes/sonic_screwdriver.tscn"
 
 
 func _ready() -> void:

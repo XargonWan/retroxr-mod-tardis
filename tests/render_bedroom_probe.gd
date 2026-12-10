@@ -1,7 +1,7 @@
 ## The TARDIS landing in RetroXR's own bedroom (the empty room, as a player sees it), one frame every
 ## STEP seconds of the animation, from where the screwdriver's summon would stand the player. Needs a window:
 ##
-##   OUT=/some/dir godot --path RetroXR res://mods/xenu.tardis/tests/render_bedroom_probe.tscn
+##   OUT=/some/dir godot --path RetroXR res://mods/xargon.tardis/tests/render_bedroom_probe.tscn
 ##
 ## Writes bed_000.png ... and `bed_alpha.txt` (time, alpha the curve says), for tools/analyse_landing.py.
 extends Node
@@ -44,7 +44,7 @@ func _ready() -> void:
 	cam.global_position = eye
 	cam.look_at(eye + forward + Vector3(0, -0.12, 0))
 	cam.current = true
-	var t := (load("res://mods/xenu.tardis/scenes/tardis.tscn") as PackedScene).instantiate()
+	var t := (load("res://mods/xargon.tardis/scenes/tardis.tscn") as PackedScene).instantiate()
 	t.freeze = true
 	add_child(t)
 	var spot := Vector3(eye.x, rig.global_position.y if rig != null else 0.0, eye.z) + forward * FRONT

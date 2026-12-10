@@ -1,7 +1,7 @@
 ## Screenshots of the TARDIS in the engine: the door shut, ajar, wide, and and the landing in steps.
 ## Needs a window (no --headless):
 ##
-##   OUT=/some/dir godot --path RetroXR res://mods/xenu.tardis/tests/render_tardis_probe.tscn
+##   OUT=/some/dir godot --path RetroXR res://mods/xargon.tardis/tests/render_tardis_probe.tscn
 extends Node
 
 
@@ -24,7 +24,7 @@ func _ready() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-45, 35, 0)
 	vp.add_child(sun)
-	var t := (load("res://mods/xenu.tardis/scenes/tardis.tscn") as PackedScene).instantiate()
+	var t := (load("res://mods/xargon.tardis/scenes/tardis.tscn") as PackedScene).instantiate()
 	t.freeze = true
 	vp.add_child(t)
 	var cam := Camera3D.new()

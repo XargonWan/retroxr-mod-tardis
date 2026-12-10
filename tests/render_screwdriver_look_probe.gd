@@ -1,7 +1,7 @@
 ## Every screwdriver side by side in one light, to compare how bright each reads (the 13th was reported too dark), plain
 ## and with the held outline on. Needs a window. Writes look_plain.png and look_held.png into OUT.
 ##
-##   OUT=/some/dir godot --path RetroXR --xr-mode off res://mods/xenu.tardis/tests/render_screwdriver_look_probe.tscn
+##   OUT=/some/dir godot --path RetroXR --xr-mode off res://mods/xargon.tardis/tests/render_screwdriver_look_probe.tscn
 extends Node
 
 
@@ -20,8 +20,8 @@ func _ready() -> void:
 	var light := DirectionalLight3D.new()
 	add_child(light)
 	light.rotation_degrees = Vector3(-50, 30, 0)
-	var ids: Array = (load("res://mods/xenu.tardis/scripts/screwdriver_models.gd") as GDScript).call("ids")
-	var scene := load("res://mods/xenu.tardis/scenes/sonic_screwdriver.tscn") as PackedScene
+	var ids: Array = (load("res://mods/xargon.tardis/scripts/screwdriver_models.gd") as GDScript).call("ids")
+	var scene := load("res://mods/xargon.tardis/scenes/sonic_screwdriver.tscn") as PackedScene
 	var all: Array[RigidBody3D] = []
 	for i in ids.size():
 		var sd := scene.instantiate() as RigidBody3D

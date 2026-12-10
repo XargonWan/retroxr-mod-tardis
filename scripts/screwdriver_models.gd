@@ -15,10 +15,10 @@
 extends RefCounted
 
 const DEFAULT_ID := "10"
-const MODEL_DIR := "res://mods/xenu.tardis/models/screwdriver/"
+const MODEL_DIR := "res://mods/xargon.tardis/models/screwdriver/"
 ## The type string written into save slots: permanent.
-const TYPE := "xenu.tardis:sonic_screwdriver"
-const SCENE := "res://mods/xenu.tardis/scenes/sonic_screwdriver.tscn"
+const TYPE := "xargon.tardis:sonic_screwdriver"
+const SCENE := "res://mods/xargon.tardis/scenes/sonic_screwdriver.tscn"
 const LABEL := "Sonic Screwdriver"
 
 ## id -> {label, led (it has a light in the show's canon AND a mesh to light), led_color, brighten (a multiplier on the model's

@@ -91,7 +91,7 @@ static func _controller_of(pointer: Node) -> XRController3D:
 ## A box of this size at `at` (a Transform3D in the parent's frame) for the pointer to hit.
 static func make(size: Vector3, at: Transform3D) -> StaticBody3D:
 	var body := StaticBody3D.new()
-	body.set_script(load("res://mods/xenu.tardis/scripts/door_pointer.gd"))
+	body.set_script(load("res://mods/xargon.tardis/scripts/door_pointer.gd"))
 	body.name = "DoorPointer"
 	body.transform = at
 	var cs := CollisionShape3D.new()

@@ -32,13 +32,13 @@
 ## does not know, is the 10th Doctor's.
 extends XRToolsPickable
 
-const Models := preload("res://mods/xenu.tardis/scripts/screwdriver_models.gd")
-const Assets := preload("res://mods/xenu.tardis/scripts/mod_assets.gd")
-const Summon := preload("res://mods/xenu.tardis/scripts/tardis_summon.gd")
-const Travel := preload("res://mods/xenu.tardis/scripts/tardis_travel.gd")
+const Models := preload("res://mods/xargon.tardis/scripts/screwdriver_models.gd")
+const Assets := preload("res://mods/xargon.tardis/scripts/mod_assets.gd")
+const Summon := preload("res://mods/xargon.tardis/scripts/tardis_summon.gd")
+const Travel := preload("res://mods/xargon.tardis/scripts/tardis_travel.gd")
 
 ## The hum, read from here. 3 seconds of it, looped for as long as the button is down.
-const SOUND_PATH := "res://mods/xenu.tardis/assets/audio/screwdriver.mp3"
+const SOUND_PATH := "res://mods/xargon.tardis/assets/audio/screwdriver.mp3"
 ## How bright the LED glows when it is on. Emission is HDR: above 1 it blooms where the room
 ## has glow on.
 const LED_ENERGY_ON := 4.0
@@ -161,7 +161,7 @@ func _process(delta: float) -> void:
 	if ctrl != null and not _logged_hold:
 		# said once a hold, so that a report from a headset says how the screwdriver sits in the hand
 		_logged_hold = true
-		print("[xenu.tardis] screwdriver held in a headset: its tip is %.0f degrees off the hand's forward" % rad_to_deg((-global_transform.basis.z).angle_to(-ctrl.global_transform.basis.z)))
+		print("[xargon.tardis] screwdriver held in a headset: its tip is %.0f degrees off the hand's forward" % rad_to_deg((-global_transform.basis.z).angle_to(-ctrl.global_transform.basis.z)))
 	var a_down := ctrl != null and ctrl.get_float("ax_button") > BUTTON_THRESHOLD
 	_set_active(_trigger_down or a_down)
 	advance(delta)
@@ -403,7 +403,7 @@ func _build_model() -> void:
 	var row := Models.entry(model_id)
 	_model = Assets.instance_glb(Models.glb_of(model_id))
 	if _model == null:
-		push_warning("[xenu.tardis] cannot read %s: the screwdriver has no model" % Models.glb_of(model_id))
+		push_warning("[xargon.tardis] cannot read %s: the screwdriver has no model" % Models.glb_of(model_id))
 		return
 	var adopted := Assets.adopt_meshes(_model, self)
 	for mesh: Variant in adopted.values():
@@ -440,7 +440,7 @@ func set_model(id: String) -> void:
 	var highlight := find_child("PickableHighlight", false, false)
 	if highlight != null and highlight.has_method("rebuild_overlays"):
 		highlight.call("rebuild_overlays")
-	print("[xenu.tardis] screwdriver is now the %s (%d of its menu's meshes kept out of the outline)" % [Models.entry(id)["label"], kept_out])
+	print("[xargon.tardis] screwdriver is now the %s (%d of its menu's meshes kept out of the outline)" % [Models.entry(id)["label"], kept_out])
 
 
 ## The outline is drawn from every mesh under this node, and the object's menu is a child of it (its page and its resize

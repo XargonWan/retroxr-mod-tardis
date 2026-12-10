@@ -8,10 +8,10 @@
 ##   reset         -> ConsoleRoom.reset_room: everything the player put in this room goes.
 extends FloatingObjectPanel3D
 
-const PANEL_SCENE := preload("res://mods/xenu.tardis/scenes/console_panel.tscn")
-const Settings := preload("res://mods/xenu.tardis/scripts/tardis_settings.gd")
-const ConsoleRooms := preload("res://mods/xenu.tardis/scripts/console_rooms.gd")
-const Travel := preload("res://mods/xenu.tardis/scripts/tardis_travel.gd")
+const PANEL_SCENE := preload("res://mods/xargon.tardis/scenes/console_panel.tscn")
+const Settings := preload("res://mods/xargon.tardis/scripts/tardis_settings.gd")
+const ConsoleRooms := preload("res://mods/xargon.tardis/scripts/console_rooms.gd")
+const Travel := preload("res://mods/xargon.tardis/scripts/tardis_travel.gd")
 const NODE_NAME := "ConsolePanel"
 ## Where it floats: over the console's top by this much (the panel is 0.62 m high: its middle is half of that
 ## above the top, and a few centimetres of air), and this fraction of the console's radius toward the player.

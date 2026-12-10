@@ -1,6 +1,6 @@
 ## Suite for the sonic screwdriver: no room, headset or controller needed.
 ##
-##   godot --headless --path RetroXR res://mods/xenu.tardis/tests/screwdriver_tests.tscn
+##   godot --headless --path RetroXR res://mods/xargon.tardis/tests/screwdriver_tests.tscn
 ##
 ## A SCENE and not a `--script` SceneTree, on purpose: the screwdriver extends XRToolsPickable,
 ## whose dependencies are autoloads (QualityManager, XRToolsUserSettings...), and a `--script` run
@@ -11,8 +11,8 @@
 ## cases, so a script that does not compile cannot pass.
 extends Node
 
-const Models := preload("res://mods/xenu.tardis/scripts/screwdriver_models.gd")
-const SCENE := "res://mods/xenu.tardis/scenes/sonic_screwdriver.tscn"
+const Models := preload("res://mods/xargon.tardis/scripts/screwdriver_models.gd")
+const SCENE := "res://mods/xargon.tardis/scenes/sonic_screwdriver.tscn"
 ## The Quest 3 draws this with the rest of a room: a toy this long has no business over this.
 const MAX_TRIS := 6000
 ## Cases a complete run makes. A function that dies half way (a script error aborts it) would
@@ -61,9 +61,9 @@ func _spawn() -> Node:
 
 
 func _manifest() -> void:
-	var m := JSON.parse_string(FileAccess.get_file_as_string("res://mods/xenu.tardis/mod.json")) as Dictionary
-	_check(m != null and m.get("id") == "xenu.tardis", "mod.json id")
-	_check(str(m.get("entry", "")) == "res://mods/xenu.tardis/mod_main.gd", "mod.json entry")
+	var m := JSON.parse_string(FileAccess.get_file_as_string("res://mods/xargon.tardis/mod.json")) as Dictionary
+	_check(m != null and m.get("id") == "xargon.tardis", "mod.json id")
+	_check(str(m.get("entry", "")) == "res://mods/xargon.tardis/mod_main.gd", "mod.json entry")
 	_check(int(m.get("api_version", 0)) == 1, "mod.json api_version")
 	_check(m.get("claims", ["x"]) == [], "mod claims nothing outside its folder")
 	_check(str(m.get("description", "")).contains("Shift + click") and str(m.get("description", "")).contains("trigger"),
@@ -74,7 +74,7 @@ func _models_table() -> void:
 	_check(Models.resolve_id("") == "10", "no id is the 10th Doctor's")
 	_check(Models.resolve_id("nope") == "10", "unknown id falls back to the 10th Doctor's")
 	_check(Models.variant_rows()[0]["id"] == "10", "the default is the first swatch")
-	_check(Models.TYPE == "xenu.tardis:sonic_screwdriver" and Models.SCENE == SCENE, "the one screwdriver keeps the type the mod started with")
+	_check(Models.TYPE == "xargon.tardis:sonic_screwdriver" and Models.SCENE == SCENE, "the one screwdriver keeps the type the mod started with")
 	var rows_ok := Models.variant_rows().size() == Models.MODELS.size()
 	for row: Dictionary in Models.variant_rows():
 		rows_ok = rows_ok and row.has("id") and str(row["label"]).length() > 0 and row["color"] is Color and Models.MODELS.has(row["id"])
@@ -189,7 +189,7 @@ func _two_screwdrivers_light_alone() -> void:
 ## the function silently. What is checked is the text of mod_main.gd; the real thing is checked by
 ## enabling the mod in RetroXR (MODS tab) and looking for "Sonic Screwdriver" on SPAWN > Objects.
 func _registration() -> void:
-	var src := FileAccess.get_file_as_string("res://mods/xenu.tardis/mod_main.gd")
+	var src := FileAccess.get_file_as_string("res://mods/xargon.tardis/mod_main.gd")
 	_check(src.contains("api.register_object(Models.TYPE, Models.SCENE,"), "mod_main.gd registers the one screwdriver")
 	_check(src.contains('"variants": Models.variant_rows()'), "its Doctors are its colours (hold the row to choose)")
 	_check(src.contains('"label": Models.LABEL') and Models.LABEL == "Sonic Screwdriver", "its row is called just Sonic Screwdriver (else it is not on the menu, or has a long name)")
@@ -197,7 +197,7 @@ func _registration() -> void:
 
 ## A device placed `dist` metres in front of the screwdriver's tip (its -Z), on the pointable layer.
 func _device(sd: Node3D, dist: float) -> Node3D:
-	var d := (load("res://mods/xenu.tardis/tests/fake_remote_device.gd") as GDScript).new() as Node3D
+	var d := (load("res://mods/xargon.tardis/tests/fake_remote_device.gd") as GDScript).new() as Node3D
 	add_child(d)
 	d.global_position = sd.global_position + Vector3(0, 0, -dist)
 	return d

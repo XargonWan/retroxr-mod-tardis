@@ -2,7 +2,7 @@
 ## change of Doctor does to it. Needs a window. Writes into OUT: sd_1_menu.png (open), sd_2_after.png (a Doctor picked, ID),
 ## sd_3_reopened.png (closed and opened again), sd_4_held.png (the held outline on), and prints each step.
 ##
-##   ID=13 OUT=/some/dir godot --path RetroXR res://mods/xenu.tardis/tests/render_screwdriver_menu_probe.tscn
+##   ID=13 OUT=/some/dir godot --path RetroXR res://mods/xargon.tardis/tests/render_screwdriver_menu_probe.tscn
 extends Node
 
 
@@ -31,7 +31,7 @@ func _ready() -> void:
 	var light := DirectionalLight3D.new()
 	add_child(light)
 	light.rotation_degrees = Vector3(-50, 30, 0)
-	var sd := (load("res://mods/xenu.tardis/scenes/sonic_screwdriver.tscn") as PackedScene).instantiate() as RigidBody3D
+	var sd := (load("res://mods/xargon.tardis/scenes/sonic_screwdriver.tscn") as PackedScene).instantiate() as RigidBody3D
 	add_child(sd)
 	sd.freeze = true
 	sd.global_position = Vector3(0, 0, -0.6)

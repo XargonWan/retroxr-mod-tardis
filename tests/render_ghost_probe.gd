@@ -1,7 +1,7 @@
 ## Close front views of the TARDIS held at fixed see-through levels, in front of a checkered wall, to see
 ## whether anything behind its front shows through. Needs a window:
 ##
-##   OUT=/some/dir godot --path RetroXR res://mods/xenu.tardis/tests/render_ghost_probe.tscn
+##   OUT=/some/dir godot --path RetroXR res://mods/xargon.tardis/tests/render_ghost_probe.tscn
 extends Node
 
 
@@ -35,7 +35,7 @@ func _ready() -> void:
 	wall.material_override = wm
 	vp.add_child(wall)
 	wall.position = Vector3(0, 1.5, -1.5)
-	var t := (load("res://mods/xenu.tardis/scenes/tardis.tscn") as PackedScene).instantiate()
+	var t := (load("res://mods/xargon.tardis/scenes/tardis.tscn") as PackedScene).instantiate()
 	t.freeze = true
 	vp.add_child(t)
 	var cam := Camera3D.new()

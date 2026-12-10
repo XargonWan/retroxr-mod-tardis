@@ -36,20 +36,20 @@
 ## is on the hinge, so the door turns by rotating it about Y.
 extends XRToolsPickable
 
-const Exteriors := preload("res://mods/xenu.tardis/scripts/tardis_exteriors.gd")
-const Assets := preload("res://mods/xenu.tardis/scripts/mod_assets.gd")
-const Travel := preload("res://mods/xenu.tardis/scripts/tardis_travel.gd")
-const Look := preload("res://mods/xenu.tardis/scripts/tardis_look.gd")
-const DoorPointer := preload("res://mods/xenu.tardis/scripts/door_pointer.gd")
+const Exteriors := preload("res://mods/xargon.tardis/scripts/tardis_exteriors.gd")
+const Assets := preload("res://mods/xargon.tardis/scripts/mod_assets.gd")
+const Travel := preload("res://mods/xargon.tardis/scripts/tardis_travel.gd")
+const Look := preload("res://mods/xargon.tardis/scripts/tardis_look.gd")
+const DoorPointer := preload("res://mods/xargon.tardis/scripts/door_pointer.gd")
 
-const GROUP := &"xenu_tardis"
+const GROUP := &"xargon_tardis"
 ## The type RetroXR saves it under (permanent) and the metadata its persistence reads it from
 ## (ScenePersistence.MOD_TYPE_META, written out: that class cannot be loaded without the engine's extensions).
-const TYPE := "xenu.tardis:tardis"
+const TYPE := "xargon.tardis:tardis"
 const MOD_TYPE_META := &"mod_object_type"
-const LANDING_SOUND := "res://mods/xenu.tardis/assets/audio/landing.mp3"
-const TAKEOFF_SOUND := "res://mods/xenu.tardis/assets/audio/takeoff.mp3"
-const DOOR_SOUND := "res://mods/xenu.tardis/assets/audio/tardis-door.mp3"
+const LANDING_SOUND := "res://mods/xargon.tardis/assets/audio/landing.mp3"
+const TAKEOFF_SOUND := "res://mods/xargon.tardis/assets/audio/takeoff.mp3"
+const DOOR_SOUND := "res://mods/xargon.tardis/assets/audio/tardis-door.mp3"
 
 ## How long it takes to become solid, and to go. The sounds are 19 s: the first part of each is the
 ## switching on and off, so it runs for most of it and the rest is the sound's tail.
@@ -160,7 +160,7 @@ static var _version := ""
 ## What the TARDIS reports about itself while it changes, for whoever has to find out why it looks as it does on a
 ## machine they cannot see: the player's game writes it, a log under the mod's own user folder (the game's own log is
 ## rotated by every start, and shared with any probe).
-const DEBUG_LOG := "user://mods/xenu.tardis/ghost_debug.log"
+const DEBUG_LOG := "user://mods/xargon.tardis/ghost_debug.log"
 const DEBUG_MAX_BYTES := 200000
 var _debug_next := 0.0
 
@@ -182,7 +182,7 @@ func _ready() -> void:
 	if _in_console_room():
 		_refuse()
 		return
-	print("[xenu.tardis %s] a TARDIS is in the room" % mod_version())
+	print("[xargon.tardis %s] a TARDIS is in the room" % mod_version())
 	_sfx = _player("Sfx")
 	_door_sfx = _player("DoorSfx")
 	_build_door_control()
@@ -211,7 +211,7 @@ func _in_console_room() -> bool:
 
 ## Not even tried: no landing, no model, only the fizzle of a landing that failed, heard at once, and it is gone.
 func _refuse() -> void:
-	print("[xenu.tardis %s] a TARDIS asked for in a console room: refused" % mod_version())
+	print("[xargon.tardis %s] a TARDIS asked for in a console room: refused" % mod_version())
 	remove_from_group(GROUP)
 	visible = false
 	freeze = true
@@ -220,7 +220,7 @@ func _refuse() -> void:
 	set_physics_process(false)
 	set_process(false)
 	var scene := get_tree().current_scene
-	preload("res://mods/xenu.tardis/scripts/tardis_summon.gd").refuse(scene if scene != null else get_parent(), global_position)
+	preload("res://mods/xargon.tardis/scripts/tardis_summon.gd").refuse(scene if scene != null else get_parent(), global_position)
 	queue_free()
 
 
@@ -290,7 +290,7 @@ func drop_and_free() -> void:
 	# carried to the bin (or deleted soon after being put down): it goes from where it stood before it was taken
 	var back := _rest_pose
 	var go_back := _has_rest and (state == State.SOLID or (state == State.MATERIALIZING and _t < RETURN_WINDOW))
-	print("[xenu.tardis %s] deleted: %s, %.1f s into it, was standing at %s, now at %s: %s" % [mod_version(),
+	print("[xargon.tardis %s] deleted: %s, %.1f s into it, was standing at %s, now at %s: %s" % [mod_version(),
 		State.keys()[state], _t, _rest_pose.origin, global_position, "takes off from where it stood" if go_back else "takes off from here"])
 	if _signal_held or is_picked_up():
 		drop()
@@ -334,7 +334,7 @@ func dematerialize() -> void:
 ## The version of this mod as its mod.json says, so that a log tells which build was running.
 static func mod_version() -> String:
 	if _version.is_empty():
-		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://mods/xenu.tardis/mod.json"))
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://mods/xargon.tardis/mod.json"))
 		_version = str((parsed as Dictionary).get("version", "?")) if parsed is Dictionary else "?"
 	return _version
 
@@ -342,7 +342,7 @@ static func mod_version() -> String:
 func _begin(new_state: State, seconds: float, sound: String) -> void:
 	if not is_inside_tree() or _being_deleted():
 		return
-	print("[xenu.tardis %s] TARDIS %s" % [mod_version(), "materialising" if new_state == State.MATERIALIZING else "dematerialising"])
+	print("[xargon.tardis %s] TARDIS %s" % [mod_version(), "materialising" if new_state == State.MATERIALIZING else "dematerialising"])
 	state = new_state
 	_calm = 0.0
 	_t = 0.0
@@ -577,7 +577,7 @@ func _record_entry() -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam != null:
 		var pose := cam.global_transform
-		entry = {"pose": pose, "floor_y": preload("res://mods/xenu.tardis/scripts/tardis_summon.gd").floor_y(cam)}
+		entry = {"pose": pose, "floor_y": preload("res://mods/xargon.tardis/scripts/tardis_summon.gd").floor_y(cam)}
 		door_used.emit(pose)
 
 
@@ -694,7 +694,7 @@ func _build_model() -> void:
 	var row := Exteriors.entry(exterior)
 	var model := Assets.instance_glb(str(row["glb"]))
 	if model == null:
-		push_warning("[xenu.tardis] cannot read %s: the TARDIS has no model" % row["glb"])
+		push_warning("[xargon.tardis] cannot read %s: the TARDIS has no model" % row["glb"])
 		return
 	var meshes := Assets.adopt_meshes(model, self)
 	_door = meshes.get(str(row["door"])) as MeshInstance3D

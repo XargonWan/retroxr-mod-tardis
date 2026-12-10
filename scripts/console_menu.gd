@@ -4,7 +4,7 @@
 ## changes the TARDIS's exterior.
 extends Node3D
 
-const PANEL := preload("res://mods/xenu.tardis/scripts/console_panel.gd")
+const PANEL := preload("res://mods/xargon.tardis/scripts/console_panel.gd")
 
 var pointer: StaticBody3D = null
 ## The console's size in the room's own metres (set by `setup`): the menu sits on it.

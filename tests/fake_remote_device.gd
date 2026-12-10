@@ -25,7 +25,7 @@ func _ready() -> void:
 	add_child(body)
 	var hl := Node.new()
 	hl.name = "PickableHighlight"
-	hl.set_script(load("res://mods/xenu.tardis/tests/fake_highlight.gd"))
+	hl.set_script(load("res://mods/xargon.tardis/tests/fake_highlight.gd"))
 	add_child(hl)
 
 

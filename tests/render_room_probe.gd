@@ -1,7 +1,7 @@
 ## Screenshots of a console room as a player sees it, from the real scene (its environment, lights, rig), and what
 ## a ray from the player's eye to the door meets. Needs a window:
 ##
-##   ID=1 OUT=/some/dir godot --path RetroXR res://mods/xenu.tardis/tests/render_room_probe.tscn
+##   ID=1 OUT=/some/dir godot --path RetroXR res://mods/xargon.tardis/tests/render_room_probe.tscn
 ##
 ## ID is the room's table id (default: the first). Writes room_<id>_<shot>.png and prints the ray tests.
 extends Node
@@ -14,7 +14,7 @@ func _ready() -> void:
 	var id := OS.get_environment("ID")
 	if id.is_empty():
 		id = "1"
-	var row := (load("res://mods/xenu.tardis/scripts/console_rooms.gd") as GDScript).call("entry", id) as Dictionary
+	var row := (load("res://mods/xargon.tardis/scripts/console_rooms.gd") as GDScript).call("entry", id) as Dictionary
 	var scene := load(str(row["scene"])) as PackedScene
 	var root := scene.instantiate()
 	add_child(root)

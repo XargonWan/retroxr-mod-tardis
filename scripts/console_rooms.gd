@@ -1,7 +1,7 @@
 ## The console rooms this mod ships: one per TARDIS interior. Everything that differs from one to the
 ## next is here, so a second interior is a row and a GLB.
 ##
-## The ids ("10") and the room ids ("xenu.tardis:console_10") are permanent once anyone has saved in
+## The ids ("10") and the room ids ("xargon.tardis:console_10") are permanent once anyone has saved in
 ## a room: RetroXR keeps the room's slots under its id.
 ##
 ## A console room is a "secret room": it is not meant to be in the SCENE tab's list, only reached by
@@ -10,9 +10,9 @@
 extends RefCounted
 
 const DEFAULT_ID := "1"
-const ROOM_PREFIX := "xenu.tardis:console_"
-const SCENE_DIR := "res://mods/xenu.tardis/scenes/"
-const MODEL_DIR := "res://mods/xenu.tardis/models/interior/"
+const ROOM_PREFIX := "xargon.tardis:console_"
+const SCENE_DIR := "res://mods/xargon.tardis/scenes/"
+const MODEL_DIR := "res://mods/xargon.tardis/models/interior/"
 
 ## id -> {label, scene, glb, meta (the JSON a converter wrote next to the GLB), collision (the low-poly GLB of
 ## what is to be bumped into: pillars, console, railings; empty for none), scale (the model is drawn at this
@@ -141,7 +141,7 @@ static func room_id_of(id: String) -> String:
 	return ROOM_PREFIX + resolve_id(id)
 
 
-## The table id of a room id ("xenu.tardis:console_10" -> "10"), or "" when it is not one of ours.
+## The table id of a room id ("xargon.tardis:console_10" -> "10"), or "" when it is not one of ours.
 static func id_of_room(room_id: String) -> String:
 	if not room_id.begins_with(ROOM_PREFIX):
 		return ""

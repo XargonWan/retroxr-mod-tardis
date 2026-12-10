@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Scripts/XR/xr_init.gd" id="1_xrinit"]
 [ext_resource type="PackedScene" path="res://Scenes/player_rig.tscn" id="2_playerrig"]
-[ext_resource type="Script" path="res://mods/xenu.tardis/scripts/console_room.gd" id="3_room"]
+[ext_resource type="Script" path="res://mods/xargon.tardis/scripts/console_room.gd" id="3_room"]
 
 [sub_resource type="Environment" id="Env_console"]
 background_mode = 1
@@ -21,7 +21,7 @@ glow_strength = 0.7
 ; in the rotor (ConsoleRooms.lights).
 [node name="Root" type="Node3D"]
 script = ExtResource("1_xrinit")
-scene_id = "xenu.tardis:console_1"
+scene_id = "xargon.tardis:console_1"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Env_console")

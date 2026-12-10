@@ -1,7 +1,7 @@
 ## The TARDIS at fixed see-through levels in RetroXR's bedroom, drawn four ways, to find which one the room's
 ## own transparent things (the window's glass, its blinds) do not break. Needs a window:
 ##
-##   OUT=/some/dir godot --path RetroXR res://mods/xenu.tardis/tests/render_bedroom_variants.tscn
+##   OUT=/some/dir godot --path RetroXR res://mods/xargon.tardis/tests/render_bedroom_variants.tscn
 extends Node
 
 const FRONT := 1.7
@@ -34,7 +34,7 @@ func _ready() -> void:
 	cam.global_position = eye
 	cam.look_at(eye + forward + Vector3(0, -0.12, 0))
 	cam.current = true
-	var t := (load("res://mods/xenu.tardis/scenes/tardis.tscn") as PackedScene).instantiate()
+	var t := (load("res://mods/xargon.tardis/scenes/tardis.tscn") as PackedScene).instantiate()
 	t.freeze = true
 	add_child(t)
 	var spot := Vector3(eye.x, rig.global_position.y, eye.z) + forward * FRONT

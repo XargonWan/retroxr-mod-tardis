@@ -8,7 +8,7 @@
 extends RefCounted
 
 const DEFAULT_ID := "default"
-const MODEL_DIR := "res://mods/xenu.tardis/models/tardis/"
+const MODEL_DIR := "res://mods/xargon.tardis/models/tardis/"
 
 ## id -> {label, glb, door, door_open_deg, leaf (its size and handle, for VRDoor), glow_materials + glow_energy (the white parts that are lit), footprint (metres, front to back and across), height,
 ## inside (the white box behind the open door: size and centre, wholly inside the shell's inner walls at +-0.394

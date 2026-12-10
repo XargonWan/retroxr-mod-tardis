@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack this mod into the zip RetroXR loads from <data root>/mods/, and check it the way the loader will.
 
-  python3 tools/pack_mod.py                       # writes dist/xenu.tardis-<version>.zip
+  python3 tools/pack_mod.py                       # writes dist/xargon.tardis-<version>.zip
   python3 tools/pack_mod.py --out some/where.zip
   python3 tools/pack_mod.py --version 0.19.0      # the release workflow: the version computed from the commits
 
@@ -96,7 +96,7 @@ def collect() -> list[Path]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", help="the version to put in the pack's mod.json (the release's, computed from the history)")
-    ap.add_argument("--out", type=Path, help="zip to write (default: dist/xenu.tardis-<version>.zip)")
+    ap.add_argument("--out", type=Path, help="zip to write (default: dist/xargon.tardis-<version>.zip)")
     args = ap.parse_args()
 
     manifest = json.loads((ROOT / "mod.json").read_text(encoding="utf-8"))

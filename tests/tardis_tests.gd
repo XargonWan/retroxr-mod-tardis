@@ -1,7 +1,7 @@
 ## Suite for the TARDIS: how it blinks in, where it lands, the door, being sent away, and the
 ## screwdriver calling it. No room, headset or controller needed: a floor and some walls are built here.
 ##
-##   godot --headless --path RetroXR res://mods/xenu.tardis/tests/tardis_tests.tscn
+##   godot --headless --path RetroXR res://mods/xargon.tardis/tests/tardis_tests.tscn
 ##
 ## A SCENE, like screwdriver_tests (the TARDIS extends XRToolsPickable: no autoloads under --script).
 ## Prints `[tardis-tests] N cases, M failed`; non-zero on a failure, zero cases, or a count other than
@@ -9,11 +9,11 @@
 ## checks here, so EXPECTED_CASES is the number of `_check(` calls below.
 extends Node
 
-const Summon := preload("res://mods/xenu.tardis/scripts/tardis_summon.gd")
-const Exteriors := preload("res://mods/xenu.tardis/scripts/tardis_exteriors.gd")
-const TARDIS_SCENE := "res://mods/xenu.tardis/scenes/tardis.tscn"
-const SCREWDRIVER_SCENE := "res://mods/xenu.tardis/scenes/sonic_screwdriver.tscn"
-const Tardis := preload("res://mods/xenu.tardis/scripts/tardis.gd")
+const Summon := preload("res://mods/xargon.tardis/scripts/tardis_summon.gd")
+const Exteriors := preload("res://mods/xargon.tardis/scripts/tardis_exteriors.gd")
+const TARDIS_SCENE := "res://mods/xargon.tardis/scenes/tardis.tscn"
+const SCREWDRIVER_SCENE := "res://mods/xargon.tardis/scenes/sonic_screwdriver.tscn"
+const Tardis := preload("res://mods/xargon.tardis/scripts/tardis.gd")
 ## The suite runs on the button door unless a case says otherwise: a RetroXR that has VRDoor would hang the leaf on one.
 const NO_VR_DOOR := "res://nothing/vr_door.gd"
 const EXPECTED_CASES := 95
@@ -97,7 +97,7 @@ func _block(layer: int, size: Vector3, at: Vector3) -> void:
 
 
 func _pure() -> void:
-	const T := preload("res://mods/xenu.tardis/scripts/tardis.gd")
+	const T := preload("res://mods/xargon.tardis/scripts/tardis.gd")
 	_check(T.alpha_at(0.0, 15.0, true) == 0.0 and T.alpha_at(15.0, 15.0, true) == 1.0, "materialising goes from nothing to solid")
 	_check(T.alpha_at(0.0, 15.0, false) == 1.0 and T.alpha_at(15.0, 15.0, false) == 0.0, "going: solid at first, gone at the end")
 	var early := 0.0
@@ -150,7 +150,7 @@ func _pure() -> void:
 	for p: Vector2 in ahead:
 		near_enough = near_enough and p.length() >= Summon.MIN_DISTANCE - 0.001
 	_check(near_enough, "no spot is closer than MIN_DISTANCE")
-	var sound_start: float = preload("res://mods/xenu.tardis/scripts/mod_assets.gd").DOOR_SOUND_START
+	var sound_start: float = preload("res://mods/xargon.tardis/scripts/mod_assets.gd").DOOR_SOUND_START
 	_check(sound_start >= 0.5 and sound_start <= 0.75, "the door sound is played from where its 0.6 s of silence ends")
 	_check(Summon.score(Vector2(0, -1.7), Vector2.ZERO, Vector2(0, -1)) < Summon.score(Vector2(0, 1.7), Vector2.ZERO, Vector2(0, -1)),
 		"ahead beats behind at the same distance")
@@ -160,7 +160,7 @@ func _the_scene() -> void:
 	var t := _spawn()
 	await get_tree().process_frame
 	_check(t.has_method("materialize"), "the TARDIS script compiled and is attached")
-	_check(t.is_in_group(&"xenu_tardis") and t.is_in_group(&"remote_target"), "in the TARDIS group and the remote's")
+	_check(t.is_in_group(&"xargon_tardis") and t.is_in_group(&"remote_target"), "in the TARDIS group and the remote's")
 	var meshes := t.find_children("*", "MeshInstance3D", false, false)
 	_check(meshes.size() >= 4, "its meshes are direct children (the highlight looks there): %d" % meshes.size())
 	_check(t.find_child("DoorR", false, false) is MeshInstance3D, "the door leaf is a mesh of its own")
@@ -175,8 +175,8 @@ func _the_scene() -> void:
 				lit += 1
 	_check(lit >= 3, "the white of the model (windows, POLICE PUBLIC CALL BOX) is lit with a medium emission: %d surfaces" % lit)
 	_check(t.remote_layout()[0]["id"] == "power", "the remote's grid has a power key")
-	_check(t.get_meta(&"mod_object_type", "") == "xenu.tardis:tardis" and t.is_in_group("spawned")
-		and FileAccess.get_file_as_string("res://mods/xenu.tardis/mod_main.gd").contains('TARDIS_TYPE := "xenu.tardis:tardis"'),
+	_check(t.get_meta(&"mod_object_type", "") == "xargon.tardis:tardis" and t.is_in_group("spawned")
+		and FileAccess.get_file_as_string("res://mods/xargon.tardis/mod_main.gd").contains('TARDIS_TYPE := "xargon.tardis:tardis"'),
 		"it carries the type RetroXR saves a mod's object by, and is in the spawned group: it is kept in the slot")
 	var pointer := t.get_node("PointerArea") as StaticBody3D
 	_check(pointer.position.y > 1.0 and RemoteTarget.of(pointer) == t and pointer.collision_layer == (1 << 20),
@@ -192,7 +192,7 @@ func _vr_door() -> void:
 	add_child(cam)
 	cam.position = Vector3(0, 1.6, 3)
 	cam.current = true
-	Tardis.door_script_path = "res://mods/xenu.tardis/tests/fake_vr_door.gd"
+	Tardis.door_script_path = "res://mods/xargon.tardis/tests/fake_vr_door.gd"
 	var t := _spawn()
 	await get_tree().process_frame
 	var fake: Node3D = t._vr_door
@@ -528,7 +528,7 @@ func _screwdriver_calls_it() -> void:
 	sd.advance(0.6)
 	_check(made.size() == 1, "held 1.4 s on nothing: the TARDIS is called")
 	var t: Node3D = made[0]
-	_check(t.get_meta(&"mod_object_type", "") == "xenu.tardis:tardis" and t.is_in_group("spawned"),
+	_check(t.get_meta(&"mod_object_type", "") == "xargon.tardis:tardis" and t.is_in_group("spawned"),
 		"the TARDIS it called is saved like a cabinet until it is sent away")
 	_check(t.global_position.distance_to(Vector3(0, 0, -Summon.FRONT_DISTANCE)) < 0.01 and t.state == t.State.MATERIALIZING,
 		"it lands %.1f m ahead of the player, materialising: %s" % [Summon.FRONT_DISTANCE, t.global_position])
@@ -538,7 +538,7 @@ func _screwdriver_calls_it() -> void:
 	sd.begin_use()
 	sd.advance(0.1)
 	sd.advance(2.0)
-	_check(made.size() == 1 and get_tree().get_nodes_in_group(&"xenu_tardis").size() == 1, "one TARDIS to a room")
+	_check(made.size() == 1 and get_tree().get_nodes_in_group(&"xargon_tardis").size() == 1, "one TARDIS to a room")
 	t.free()
 	sd.end_use()
 	sd.queue_free()
@@ -563,7 +563,7 @@ func _no_room() -> void:
 	sd.begin_use()
 	sd.advance(0.1)
 	sd.advance(2.0)
-	_check(made.is_empty() and get_tree().get_nodes_in_group(&"xenu_tardis").is_empty(), "no room: nothing lands")
+	_check(made.is_empty() and get_tree().get_nodes_in_group(&"xargon_tardis").is_empty(), "no room: nothing lands")
 	var failed := get_tree().current_scene.find_child("TardisFailed", true, false)
 	if failed == null:
 		failed = find_child("TardisFailed", true, false)
@@ -598,7 +598,7 @@ func _not_in_a_console_room() -> void:
 	_check(is_instance_valid(ok) and not ok.is_queued_for_deletion() and ok.visible, "in the bedroom a TARDIS made by the menu stays")
 	ok.queue_free()
 	await get_tree().process_frame
-	mgr.current_scene_id = "xenu.tardis:console_1"
+	mgr.current_scene_id = "xargon.tardis:console_1"
 	var refused := (load(TARDIS_SCENE) as PackedScene).instantiate() as Node3D
 	refused.set("scene_manager", mgr)
 	_room.add_child(refused)

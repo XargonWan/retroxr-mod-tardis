@@ -15,8 +15,8 @@ signal exterior_chosen(id: String)
 signal hum_toggled(on: bool)
 signal reset_confirmed
 
-const ConsoleRooms := preload("res://mods/xenu.tardis/scripts/console_rooms.gd")
-const Exteriors := preload("res://mods/xenu.tardis/scripts/tardis_exteriors.gd")
+const ConsoleRooms := preload("res://mods/xargon.tardis/scripts/console_rooms.gd")
+const Exteriors := preload("res://mods/xargon.tardis/scripts/tardis_exteriors.gd")
 
 const COLOR_BG := Color(0.03, 0.10, 0.16, 0.96)
 const COLOR_HEAD := Color(0.55, 0.95, 0.95)

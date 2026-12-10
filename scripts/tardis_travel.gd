@@ -17,9 +17,9 @@
 ## `current_scene_id`, `change_scene(id)`, `default_room()` and the signal `scene_content_ready(id)`.
 extends RefCounted
 
-const Settings := preload("res://mods/xenu.tardis/scripts/tardis_settings.gd")
-const ConsoleRooms := preload("res://mods/xenu.tardis/scripts/console_rooms.gd")
-const TARDIS_SCENE := "res://mods/xenu.tardis/scenes/tardis.tscn"
+const Settings := preload("res://mods/xargon.tardis/scripts/tardis_settings.gd")
+const ConsoleRooms := preload("res://mods/xargon.tardis/scripts/console_rooms.gd")
+const TARDIS_SCENE := "res://mods/xargon.tardis/scenes/tardis.tscn"
 ## How far in front of the TARDIS's door the player steps out to.
 const STEP_OUT := 1.25
 
@@ -44,7 +44,7 @@ static func enter(tardis: Node3D, manager: Object = null) -> bool:
 	if manager == null:
 		manager = manager_of(tardis)
 	if manager == null:
-		push_warning("[xenu.tardis] no SceneManager: cannot go in")
+		push_warning("[xargon.tardis] no SceneManager: cannot go in")
 		return false
 	var cam := tardis.get_viewport().get_camera_3d()
 	origin = {
@@ -108,7 +108,7 @@ static func arrive(tree: SceneTree, kept: bool) -> void:
 	if not origin.has("tardis"):
 		return
 	var tardis: Node3D = null
-	for n in tree.get_nodes_in_group(&"xenu_tardis"):
+	for n in tree.get_nodes_in_group(&"xargon_tardis"):
 		tardis = n as Node3D
 		break
 	var xf: Transform3D = origin["tardis"]

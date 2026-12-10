@@ -1,6 +1,6 @@
 ![TARDIS XR](res/thumbnail.png)
 
-# TARDIS XR (`xenu.tardis`)
+# TARDIS XR (`xargon.tardis`)
 
 A [RetroXR](https://mod.io/g/retroxr/) mod: the Doctors' **Sonic Screwdriver** (the 2nd, 3rd, 4th, 5th, 10th, 11th, 12th and
 13th), a **TARDIS** you summon with it, and the **console rooms** behind its door (the 1st and the 10th Doctor's).
@@ -34,7 +34,7 @@ it just hums.
 
 ## Installing
 
-Put `xenu.tardis-<version>.zip` (from the releases, or mod.io) in your RetroXR data folder under `mods/` (`~/retroxr/mods/` on a
+Put `xargon.tardis-<version>.zip` (from the releases, or mod.io) in your RetroXR data folder under `mods/` (`~/retroxr/mods/` on a
 desktop), enable it on the MODS tab and restart the game. Developing: `python3 tools/pack.py` builds, verifies and deploys it.
 
 ## Credits and licences
@@ -48,7 +48,7 @@ desktop), enable it on the MODS tab and restart the game. Developing: `python3 t
 
 ## Notes for developers
 
-Authored in a RetroXR checkout (`RetroXR/mods/xenu.tardis`, a symlink to this repo), so this folder
+Authored in a RetroXR checkout (`RetroXR/mods/xargon.tardis`, a symlink to this repo), so this folder
 is its own git repository.
 
 - `mod.json`, `mod_main.gd` the manifest and the entry (registers the object)
@@ -61,7 +61,7 @@ is its own git repository.
 - `scenes/sonic_screwdriver.tscn` its body, collision and pointer area
 - `models/screwdriver/<id>.glb` the models, made by `tools/build_models.py` (`convert_screwdriver.py` does each one)
 - `assets/audio/screwdriver.mp3` the hum
-- `tools/pack.py` builds `build/xenu.tardis.zip` (with `tools/pack_mod.py`, the release workflow's packer) and deploys it to `~/retroxr/mods/`
+- `tools/pack.py` builds `build/xargon.tardis.zip` (with `tools/pack_mod.py`, the release workflow's packer) and deploys it to `~/retroxr/mods/`
 - `tools/render_cutouts.py` renders the TARDIS and every screwdriver on a transparent background (for the thumbnail's collage)
 - `tools/convert_screwdriver.py`, `make_thumbnail.py`, `render_lineup.py` Blender scripts (run with `blender -b -P`)
 - `tests/screwdriver_tests.tscn`, `tardis_tests.tscn`, `console_tests.tscn` the suites; `tests/render_probe.tscn` screenshots, off and lit

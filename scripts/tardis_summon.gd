@@ -14,9 +14,9 @@
 ## room and ask.
 extends RefCounted
 
-const Assets := preload("res://mods/xenu.tardis/scripts/mod_assets.gd")
-const TARDIS_SCENE := "res://mods/xenu.tardis/scenes/tardis.tscn"
-const LANDING_SOUND := "res://mods/xenu.tardis/assets/audio/landing.mp3"
+const Assets := preload("res://mods/xargon.tardis/scripts/mod_assets.gd")
+const TARDIS_SCENE := "res://mods/xargon.tardis/scenes/tardis.tscn"
+const LANDING_SOUND := "res://mods/xargon.tardis/assets/audio/landing.mp3"
 
 ## The TARDIS as a box to fit (metres): its base with a hand's breadth to spare, and its height.
 const BOX := Vector3(1.14, 2.3, 1.14)
@@ -43,7 +43,7 @@ const FLOOR_TOLERANCE := 0.12
 
 ## Whether a TARDIS is in the room already.
 static func present(tree: SceneTree) -> bool:
-	return not tree.get_nodes_in_group(&"xenu_tardis").is_empty()
+	return not tree.get_nodes_in_group(&"xargon_tardis").is_empty()
 
 
 ## How good a spot `p` is for a player at `eye` looking along `forward` (both flat, y ignored): lower
@@ -183,7 +183,7 @@ static func summon(caller: Node3D) -> Node3D:
 	var spot := find_spot(space, eye, flat, ground, exclude, stats)
 	if spot.is_empty() and not is_equal_approx(ground, floor_height):
 		spot = find_spot(space, eye, flat, floor_height, exclude, stats)  # the origin's height, in case the ray found a table
-	print("[xenu.tardis] landing: eye %s facing %s, floor %.2f (origin %.2f), %s: %s" % [eye.snapped(Vector3.ONE * 0.01),
+	print("[xargon.tardis] landing: eye %s facing %s, floor %.2f (origin %.2f), %s: %s" % [eye.snapped(Vector3.ONE * 0.01),
 		flat.normalized().snapped(Vector3.ONE * 0.01), ground, floor_height,
 		"spot %s" % (spot["position"] as Vector3).snapped(Vector3.ONE * 0.01) if not spot.is_empty() else "NO SPOT", stats])
 	if spot.is_empty():
@@ -192,7 +192,7 @@ static func summon(caller: Node3D) -> Node3D:
 	var scene := load(TARDIS_SCENE) as PackedScene
 	var tardis := scene.instantiate() as Node3D if scene != null else null
 	if tardis == null or not tardis.has_method("materialize"):
-		push_warning("[xenu.tardis] the TARDIS scene did not build (its script does not compile?): nothing lands")
+		push_warning("[xargon.tardis] the TARDIS scene did not build (its script does not compile?): nothing lands")
 		if tardis != null:
 			tardis.free()
 		fail(caller.get_tree().current_scene, eye)
@@ -209,7 +209,7 @@ const FAIL_CUT_SECONDS := 1.5
 ## No room: the landing sound begins, a fizzle of distortion cuts it off, and the node removes itself.
 ## Returns the holder (it has the two players: "Landing" and "Fizzle").
 static func fail(parent: Node, at: Vector3) -> Node3D:
-	push_warning("[xenu.tardis] the TARDIS found no room to land")
+	push_warning("[xargon.tardis] the TARDIS found no room to land")
 	var holder := Node3D.new()
 	holder.name = "TardisFailed"
 	parent.add_child(holder)
@@ -229,7 +229,7 @@ static func fail(parent: Node, at: Vector3) -> Node3D:
 ## In a console room (inside the TARDIS) there is no outside to land in: the TARDIS does not try. Only the last sound of a
 ## failed landing, the fizzle, is heard, at once, with none of the landing before it. Returns the holder.
 static func refuse(parent: Node, at: Vector3) -> Node3D:
-	push_warning("[xenu.tardis] a console room is inside the TARDIS: it does not land here")
+	push_warning("[xargon.tardis] a console room is inside the TARDIS: it does not land here")
 	var holder := Node3D.new()
 	holder.name = "TardisRefused"
 	parent.add_child(holder)

@@ -1,13 +1,13 @@
 ## What the player chose, kept between runs: which console room the TARDIS takes them to, which
-## exterior it wears, and whether the console rooms hum. A small JSON file under user://mods/xenu.tardis/ (nothing secret in it).
+## exterior it wears, and whether the console rooms hum. A small JSON file under user://mods/xargon.tardis/ (nothing secret in it).
 ##
 ## Both are ids of a table (console_rooms.gd, tardis_exteriors.gd). An id this version does not know
 ## (a mod removed, a file edited) reads as the default.
 extends RefCounted
 
-const PATH := "user://mods/xenu.tardis/settings.json"
-const ConsoleRooms := preload("res://mods/xenu.tardis/scripts/console_rooms.gd")
-const Exteriors := preload("res://mods/xenu.tardis/scripts/tardis_exteriors.gd")
+const PATH := "user://mods/xargon.tardis/settings.json"
+const ConsoleRooms := preload("res://mods/xargon.tardis/scripts/console_rooms.gd")
+const Exteriors := preload("res://mods/xargon.tardis/scripts/tardis_exteriors.gd")
 
 ## Where the settings are read from and written to; the tests point this at a scratch file.
 static var path := PATH
@@ -31,7 +31,7 @@ static func save_settings(console: String, exterior: String, hum_choice: Variant
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
-		push_warning("[xenu.tardis] cannot write %s" % path)
+		push_warning("[xargon.tardis] cannot write %s" % path)
 		return
 	f.store_string(JSON.stringify({"console": ConsoleRooms.resolve_id(console),
 		"exterior": Exteriors.resolve_id(exterior), "hum": hum_on}, "  "))

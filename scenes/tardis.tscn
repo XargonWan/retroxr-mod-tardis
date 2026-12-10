@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="Script" path="res://mods/xenu.tardis/scripts/tardis.gd" id="1_tardis"]
+[ext_resource type="Script" path="res://mods/xargon.tardis/scripts/tardis.gd" id="1_tardis"]
 [ext_resource type="Script" path="res://Scripts/Objects/highlights/pickable_highlight.gd" id="2_highlight"]
 
 [sub_resource type="BoxShape3D" id="Shape_body"]

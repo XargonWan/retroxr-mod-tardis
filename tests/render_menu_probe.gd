@@ -2,7 +2,7 @@
 ## menu_<id>_front.png (from the eye) and menu_<id>_side.png (from the side, to see what the panel sits in), and
 ## prints what a ray from the eye to the panel meets on the room's layer 1 (a solid in the way would make it unusable).
 ##
-##   ID=10 OUT=/some/dir godot --path RetroXR res://mods/xenu.tardis/tests/render_menu_probe.tscn
+##   ID=10 OUT=/some/dir godot --path RetroXR res://mods/xargon.tardis/tests/render_menu_probe.tscn
 extends Node
 
 
@@ -13,7 +13,7 @@ func _ready() -> void:
 	var id := OS.get_environment("ID")
 	if id.is_empty():
 		id = "1"
-	var row := (load("res://mods/xenu.tardis/scripts/console_rooms.gd") as GDScript).call("entry", id) as Dictionary
+	var row := (load("res://mods/xargon.tardis/scripts/console_rooms.gd") as GDScript).call("entry", id) as Dictionary
 	var root := (load(str(row["scene"])) as PackedScene).instantiate()
 	add_child(root)
 	for i in 40:

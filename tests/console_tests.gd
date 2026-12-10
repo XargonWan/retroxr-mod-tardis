@@ -2,20 +2,20 @@
 ## kept between runs, TardisTravel against a stand-in SceneManager, the room built from its GLB, and
 ## the console's menu. No headset needed.
 ##
-##   godot --headless --path RetroXR res://mods/xenu.tardis/tests/console_tests.tscn
+##   godot --headless --path RetroXR res://mods/xargon.tardis/tests/console_tests.tscn
 ##
 ## A SCENE (the TARDIS extends XRToolsPickable: no autoloads under --script). Prints
 ## `[tardis-tests] N cases, M failed`; non-zero on a failure, zero cases, or a count other than
 ## EXPECTED_CASES. There are no loops over checks, so EXPECTED_CASES is the number of `_check(` calls.
 extends Node
 
-const ConsoleRooms := preload("res://mods/xenu.tardis/scripts/console_rooms.gd")
-const Settings := preload("res://mods/xenu.tardis/scripts/tardis_settings.gd")
-const Travel := preload("res://mods/xenu.tardis/scripts/tardis_travel.gd")
-const FakeManager := preload("res://mods/xenu.tardis/tests/fake_scene_manager.gd")
-const TARDIS_SCENE := "res://mods/xenu.tardis/scenes/tardis.tscn"
-const ROOM_SCRIPT := "res://mods/xenu.tardis/scripts/console_room.gd"
-const MENU_SCENE := "res://mods/xenu.tardis/scenes/console_menu_2d.tscn"
+const ConsoleRooms := preload("res://mods/xargon.tardis/scripts/console_rooms.gd")
+const Settings := preload("res://mods/xargon.tardis/scripts/tardis_settings.gd")
+const Travel := preload("res://mods/xargon.tardis/scripts/tardis_travel.gd")
+const FakeManager := preload("res://mods/xargon.tardis/tests/fake_scene_manager.gd")
+const TARDIS_SCENE := "res://mods/xargon.tardis/scenes/tardis.tscn"
+const ROOM_SCRIPT := "res://mods/xargon.tardis/scripts/console_room.gd"
+const MENU_SCENE := "res://mods/xargon.tardis/scenes/console_menu_2d.tscn"
 const SCRATCH := "user://test_tardis_settings.json"
 const EXPECTED_CASES := 83
 
@@ -50,10 +50,10 @@ func _table() -> void:
 	_check(float(ConsoleRooms.ROOMS["1"]["door"]["centre"][2]) < 0.0 and float(ConsoleRooms.ROOMS["10"].get("opening", {}).get("top", 0.0)) > 0.0,
 		"the 1st Doctor's way out is the hexagonal door on the -Z wall (the table's), the 10th's keeps the converter's on +Z")
 	_check(ConsoleRooms.resolve_id("nope") == "1" and ConsoleRooms.DEFAULT_ID == "1", "an unknown console room is the default, the 1st Doctor's")
-	_check(ConsoleRooms.room_id_of("10") == "xenu.tardis:console_10" and ConsoleRooms.id_of_room("xenu.tardis:console_10") == "10",
+	_check(ConsoleRooms.room_id_of("10") == "xargon.tardis:console_10" and ConsoleRooms.id_of_room("xargon.tardis:console_10") == "10",
 		"a room id is permanent and goes both ways")
-	_check(ConsoleRooms.is_console_room("xenu.tardis:console_10") and ConsoleRooms.is_console_room("xenu.tardis:console_1")
-		and not ConsoleRooms.is_console_room("bedroom") and not ConsoleRooms.is_console_room("xenu.tardis:console_99"), "what is a console room")
+	_check(ConsoleRooms.is_console_room("xargon.tardis:console_10") and ConsoleRooms.is_console_room("xargon.tardis:console_1")
+		and not ConsoleRooms.is_console_room("bedroom") and not ConsoleRooms.is_console_room("xargon.tardis:console_99"), "what is a console room")
 	var cyan := false
 	var amber := false
 	var white := 0
@@ -120,7 +120,7 @@ func _travel() -> void:
 	tardis.global_transform = Transform3D(Basis(Vector3.UP, 0.5), Vector3(2, 0, -1))
 	await get_tree().process_frame
 	Settings.path = SCRATCH
-	_check(Travel.enter(tardis, mgr) and mgr.changes == ["xenu.tardis:console_1"], "the door asks SceneManager for the console room (the default is the 1st Doctor's)")
+	_check(Travel.enter(tardis, mgr) and mgr.changes == ["xargon.tardis:console_1"], "the door asks SceneManager for the console room (the default is the 1st Doctor's)")
 	_check(Travel.origin["room"] == "bedroom" and (Travel.origin["tardis"] as Transform3D).is_equal_approx(tardis.global_transform)
 		and (Travel.origin["head"] as Transform3D).origin.is_equal_approx(cam.global_position), "the room, the TARDIS and the head are kept")
 	var front := tardis.global_basis.z
@@ -128,16 +128,16 @@ func _travel() -> void:
 	_check(pose.origin.is_equal_approx(tardis.global_position + front * Travel.STEP_OUT) and (-pose.basis.z).dot(front) > 0.999,
 		"out of the door: in front of it, facing away from it")
 	_check(not Travel.in_console_room(mgr), "in the bedroom is not in a console room")
-	mgr.current_scene_id = "xenu.tardis:console_10"
+	mgr.current_scene_id = "xargon.tardis:console_10"
 	_check(Travel.in_console_room(mgr), "in the console room is")
 	# out: the TARDIS is gone from the room (a clean slot is not saved), so one is put back where it was
 	tardis.free()
 	await get_tree().process_frame
 	_check(Travel.leave(self, mgr) and mgr.changes.back() == "bedroom", "the console room's door asks for the room they came from")
 	mgr.scene_content_ready.emit("some other room")
-	_check(get_tree().get_nodes_in_group(&"xenu_tardis").is_empty() and rig.transform == Transform3D.IDENTITY, "a different room arriving moves nobody")
+	_check(get_tree().get_nodes_in_group(&"xargon_tardis").is_empty() and rig.transform == Transform3D.IDENTITY, "a different room arriving moves nobody")
 	mgr.scene_content_ready.emit("bedroom")
-	var back := get_tree().get_nodes_in_group(&"xenu_tardis")
+	var back := get_tree().get_nodes_in_group(&"xargon_tardis")
 	_check(back.size() == 1 and (back[0] as Node3D).global_transform.is_equal_approx(Travel.origin["tardis"]), "the TARDIS stands where it did")
 	_check(rig.transform.is_equal_approx(Travel.step_out_pose(Travel.origin["tardis"])), "and the player steps out of it")
 	# a TARDIS the slot kept, since moved: the player steps out of that one, and there is still one
@@ -145,7 +145,7 @@ func _travel() -> void:
 	rig.transform = Transform3D.IDENTITY
 	Travel.leave(self, mgr)
 	mgr.scene_content_ready.emit("bedroom")
-	_check(get_tree().get_nodes_in_group(&"xenu_tardis").size() == 1 and rig.position.distance_to(Vector3(-3, 0, 4)) > 1.0
+	_check(get_tree().get_nodes_in_group(&"xargon_tardis").size() == 1 and rig.position.distance_to(Vector3(-3, 0, 4)) > 1.0
 		and rig.position.distance_to(Vector3(-3, 0, 4)) < 2.0, "the TARDIS that is there is the one stepped out of")
 	# nothing kept (the game was restarted inside): the platform's default room, and nobody is placed
 	Travel.origin = {}
@@ -154,7 +154,7 @@ func _travel() -> void:
 	_check(mgr.changes.back() == "arcade", "nothing kept: the default room")
 	mgr.scene_content_ready.emit("arcade")
 	_check(rig.transform == Transform3D.IDENTITY, "nothing kept: nobody is moved")
-	for n in get_tree().get_nodes_in_group(&"xenu_tardis"):
+	for n in get_tree().get_nodes_in_group(&"xargon_tardis"):
 		n.free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SCRATCH))
 	Settings.path = Settings.PATH
@@ -330,7 +330,7 @@ func _menu() -> void:
 func _panel() -> void:
 	var console := Node3D.new()
 	add_child(console)
-	const Panel := preload("res://mods/xenu.tardis/scripts/console_panel.gd")
+	const Panel := preload("res://mods/xargon.tardis/scripts/console_panel.gd")
 	Panel.toggle_for(console, null)
 	for i in 3:
 		await get_tree().process_frame
@@ -340,7 +340,7 @@ func _panel() -> void:
 	_check(not panel.visible, "and again closes it")
 	console.free()
 	# it floats over the console's top, on the player's side (not out in the room)
-	var on_it := preload("res://mods/xenu.tardis/scripts/console_menu.gd").new()
+	var on_it := preload("res://mods/xargon.tardis/scripts/console_menu.gd").new()
 	add_child(on_it)
 	on_it.setup(1.0, 0.8)
 	var head := Camera3D.new()
@@ -360,6 +360,6 @@ func _panel() -> void:
 
 
 func _registration() -> void:
-	var src := FileAccess.get_file_as_string("res://mods/xenu.tardis/mod_main.gd")
+	var src := FileAccess.get_file_as_string("res://mods/xargon.tardis/mod_main.gd")
 	_check(src.contains("api.register_room(") and src.contains("ConsoleRooms.room_id_of(id)") and src.contains('"hidden": true'),
 		"mod_main.gd registers each console room, asking to be hidden from the SCENE tab")

@@ -10,15 +10,18 @@
 ## come from screwdriver_models.gd.
 extends RetroMod
 
-const Models := preload("res://mods/xenu.tardis/scripts/screwdriver_models.gd")
-const ConsoleRooms := preload("res://mods/xenu.tardis/scripts/console_rooms.gd")
+const Models := preload("res://mods/xargon.tardis/scripts/screwdriver_models.gd")
+const ConsoleRooms := preload("res://mods/xargon.tardis/scripts/console_rooms.gd")
+const LegacyIds := preload("res://mods/xargon.tardis/scripts/legacy_ids.gd")
 
 ## The TARDIS exterior. Its type string is written into save slots: permanent once anyone has used it.
-const TARDIS_TYPE := "xenu.tardis:tardis"  # = Tardis.TYPE
-const TARDIS_SCENE := "res://mods/xenu.tardis/scenes/tardis.tscn"
+const TARDIS_TYPE := "xargon.tardis:tardis"  # = Tardis.TYPE
+const TARDIS_SCENE := "res://mods/xargon.tardis/scenes/tardis.tscn"
 
 
 func register(api: ModApi) -> void:
+	# First of all: the data of the xenu.tardis this mod used to be published as, before anything reads it.
+	LegacyIds.migrate()
 	api.log_line("registering; console rooms: %s" % str(ConsoleRooms.ids()))
 	# One screwdriver; the Doctors are its colours (hold its row to choose).
 	api.register_object(Models.TYPE, Models.SCENE, {"label": Models.LABEL, "variants": Models.variant_rows()})
