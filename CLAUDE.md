@@ -2,36 +2,40 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Renamed from `xenu.tardis` (2026-12-08)
+
+The id is `xargon.tardis` now, and it is written into the player's things: object types in saved rooms, the data folder, the room folders. `scripts/legacy_ids.gd` (called first in `register`, once, marked by `.legacy_ids_done`) moves them: the data folder is renamed whole, the `"xenu.tardis:"` and `res://mods/xenu.tardis/` strings in `user://scenes/**.json` are rewritten, room folders named by id are renamed. `user://mods.json` is the game's and is left alone: the renamed mod arrives switched off. The old pack, if still installed, is a SECOND mod: it must be removed. `tests/legacy_ids_tests.gd` (pure, a scratch folder). Do not write the old id anywhere else; the `XENU_*` environment variables of the probes are not ids and kept their names.
+
 ## What this is
 
-`xenu.tardis` ("TARDIS XR") is a **RetroXR mod** in GDScript (Godot 4.7). The finished mod adds a Sonic
+`xargon.tardis` ("TARDIS XR") is a **RetroXR mod** in GDScript (Godot 4.8). The finished mod adds a Sonic
 Screwdriver (several Doctors' models), a TARDIS you summon with it, and console rooms reached through
 the TARDIS's door. `TODO.md` (git-ignored, in Italian) is the full plan; **the screwdrivers, the TARDIS exterior and the 10th Doctor's console room are built**
 (see `README.md` for Built / Not built). Keep that list current.
 
-Like `xenu.synth_rift` (the model to follow: `~/gits/retroxr-mod-synth/CLAUDE.md`), this repo is not a
-Godot project. It is the folder `RetroXR/mods/xenu.tardis/` of a RetroXR checkout, and every
-`res://mods/xenu.tardis/...` path assumes that. Here `~/gits/RetroXR-xargon/RetroXR/mods/xenu.tardis` is
+Like `xargon.synth_rift` (the model to follow: `~/gits/retroxr-mod-synth/CLAUDE.md`), this repo is not a
+Godot project. It is the folder `RetroXR/mods/xargon.tardis/` of a RetroXR checkout, and every
+`res://mods/xargon.tardis/...` path assumes that. Here `~/gits/RetroXR-xargon/RetroXR/mods/xargon.tardis` is
 a **symlink to this repo**. RetroXR's own docs: `~/gits/RetroXR-xargon/docs/modding.md`.
 
 ## Commands
 
-Godot is `~/Godot/Godot_v4.7.2-stable_linux.x86_64` (written `godot` below); `RETROXR=~/gits/RetroXR-xargon`.
+Godot is `~/Godot/Godot_v4.8-retroxr_linux.x86_64` (written `godot` below); `RETROXR=~/gits/RetroXR-xargon`.
 
 ```sh
 # Tests. A SCENE run, not --script: the screwdriver extends XRToolsPickable, which needs the autoloads.
-godot --headless --path $RETROXR/RetroXR res://mods/xenu.tardis/tests/screwdriver_tests.tscn
-godot --headless --path $RETROXR/RetroXR res://mods/xenu.tardis/tests/tardis_tests.tscn
-godot --headless --path $RETROXR/RetroXR res://mods/xenu.tardis/tests/console_tests.tscn
+godot --headless --path $RETROXR/RetroXR res://mods/xargon.tardis/tests/screwdriver_tests.tscn
+godot --headless --path $RETROXR/RetroXR res://mods/xargon.tardis/tests/tardis_tests.tscn
+godot --headless --path $RETROXR/RetroXR res://mods/xargon.tardis/tests/console_tests.tscn
 # Screenshots (needs a window; OUT=dir): the screwdriver off and lit
-OUT=/tmp godot --path $RETROXR/RetroXR res://mods/xenu.tardis/tests/render_probe.tscn          # screwdriver
-OUT=/tmp godot --path $RETROXR/RetroXR res://mods/xenu.tardis/tests/render_tardis_probe.tscn   # TARDIS
-ID=1 OUT=/tmp godot --path $RETROXR/RetroXR res://mods/xenu.tardis/tests/render_room_probe.tscn   # a console room (ID: its table id), + the ray to its door
-OUT=/tmp godot --path $RETROXR/RetroXR res://mods/xenu.tardis/tests/render_bedroom_probe.tscn    # the TARDIS landing in RetroXR's own bedroom, 8 frames a second
-OUT=/tmp godot --path $RETROXR/RetroXR res://mods/xenu.tardis/tests/render_bedroom_variants.tscn # the ghost drawn four ways in that room
+OUT=/tmp godot --path $RETROXR/RetroXR res://mods/xargon.tardis/tests/render_probe.tscn          # screwdriver
+OUT=/tmp godot --path $RETROXR/RetroXR res://mods/xargon.tardis/tests/render_tardis_probe.tscn   # TARDIS
+ID=1 OUT=/tmp godot --path $RETROXR/RetroXR res://mods/xargon.tardis/tests/render_room_probe.tscn   # a console room (ID: its table id), + the ray to its door
+OUT=/tmp godot --path $RETROXR/RetroXR res://mods/xargon.tardis/tests/render_bedroom_probe.tscn    # the TARDIS landing in RetroXR's own bedroom, 8 frames a second
+OUT=/tmp godot --path $RETROXR/RetroXR res://mods/xargon.tardis/tests/render_bedroom_variants.tscn # the ghost drawn four ways in that room
 # What a console room costs (draw calls, triangles, video memory, lights; ID: table id; add MATS=1 to list the materials)
-ID=10 godot --path $RETROXR/RetroXR --rendering-method mobile res://mods/xenu.tardis/tests/render_perf_probe.tscn 2>&1 | grep -a "^\[perf\]"
-# Build + verify + DEPLOY to ~/retroxr/mods/xenu.tardis.zip
+ID=10 godot --path $RETROXR/RetroXR --rendering-method mobile res://mods/xargon.tardis/tests/render_perf_probe.tscn 2>&1 | grep -a "^\[perf\]"
+# Build + verify + DEPLOY to ~/retroxr/mods/xargon.tardis.zip
 python3 tools/pack.py
 # Convert an original model (Blender 4.2 is at ~/gits/RetroQUEST/blender-4.2.3-linux-x64/blender)
 python3 tools/build_models.py 10 11     # rebuild those GLBs from src.local/ (all if none given); each
@@ -40,27 +44,27 @@ blender -b -P tools/render_lineup.py -- /tmp/lineup.png 2 3 4 5 10 11 12 13   # 
 ```
 
 - **THE EXPORTED GAME USED TO CARRY ITS OWN COPY OF THIS MOD, AND IT WON (fixed 2026-11-10).** The user plays
-  `~/gits/RetroXR-xargon/build_out/RetroXR.x86_64`, a release export. The symlink `RetroXR/mods/xenu.tardis` -> this repo is in
+  `~/gits/RetroXR-xargon/build_out/RetroXR.x86_64`, a release export. The symlink `RetroXR/mods/xargon.tardis` -> this repo is in
   the project, and the "Linux" preset (`export_presets.cfg`, preset.3) did not exclude `mods/*` as Quest and Windows do, so the
   mod's files (compiled `.gdc`, `.remap`) were INSIDE the binary's PCK. RetroXR mounts a mod pack with `replace_files=false`
   unless the mod claims a shipped path (`ModManager._mount_and_register`), so the embedded files beat the zip in
   `~/retroxr/mods/` and only `mod.json` was read from it: the Mods page showed the new version, the behaviour was the old
-  one, and the boot log said `loaded xenu.tardis X - 1 room` when the table had 2. Every "it looks different in my game"
+  one, and the boot log said `loaded xargon.tardis X - 1 room` when the table had 2. Every "it looks different in my game"
   report from 2026-11-06 to 11-10 was this. The user agreed to the fix: `exclude_filter="mods/*"` on preset.3 and a
   re-export with `Godot_v4.7-stable_linux.x86_64 --headless --path RetroXR --export-release Linux .../build_out/RetroXR.x86_64`
   (run through `flatpak-spawn --host`; the old binary is kept as `RetroXR.x86_64.before-tardis-fix`). A smoke run of the new binary
   (`XDG_DATA_HOME=<tmp> ./RetroXR.x86_64 --headless --quit-after 2400`, with the real `mods.json` copied into `<tmp>/godot/
-  app_userdata/RetroXR/`) prints `[mods] loaded xenu.tardis 0.7.3 - 2 rooms, 2 props`: do that after any new export. If a report
-  ever looks like "old behaviour, new version" again, `grep -a -c "mods/xenu.tardis"` the binary first. Do not edit RetroXR's
+  app_userdata/RetroXR/`) prints `[mods] loaded xargon.tardis 0.7.3 - 2 rooms, 2 props`: do that after any new export. If a report
+  ever looks like "old behaviour, new version" again, `grep -a -c "mods/xargon.tardis"` the binary first. Do not edit RetroXR's
   checkout otherwise; that one line was done with the user's explicit OK.
-- **Which build the user ran**: the game prints `[xenu.tardis X.Y.Z] ...` when a TARDIS is in the room or lands, and
-  `[mods] loaded xenu.tardis X.Y.Z` at boot, in `~/.local/share/godot/app_userdata/RetroXR/logs/`. Those logs are named by
+- **Which build the user ran**: the game prints `[xargon.tardis X.Y.Z] ...` when a TARDIS is in the room or lands, and
+  `[mods] loaded xargon.tardis X.Y.Z` at boot, in `~/.local/share/godot/app_userdata/RetroXR/logs/`. Those logs are named by
   the NEXT start's time. (My own runs from the VS Code extension are Flatpak-sandboxed and write to
   `~/.var/app/com.visualstudio.code/data/godot/`, so they do NOT touch the game's logs; the game's `user://` is
   `~/.local/share/godot/app_userdata/RetroXR/`.) A mod already running needs a restart. A TARDIS kept in a room's slot comes back SOLID, with no animation, and
   while one is in the room a summon does nothing: send it away (screwdriver on it, 1.5 s) to see a landing.
 - **The TARDIS reports on itself**: while it materialises it appends a line every 2 s to
-  `~/.local/share/godot/app_userdata/RetroXR/mods/xenu.tardis/ghost_debug.log` (the game's `user://`): version, renderer,
+  `~/.local/share/godot/app_userdata/RetroXR/mods/xargon.tardis/ghost_debug.log` (the game's `user://`): version, renderer,
   how many surfaces wear the ghost and still do, how many have the depth pass, the alpha of the blended copies, and any
   other mesh drawn. When the user says the landing looks different in the game from the probes, ask them to land one and
   read that file: it is the only way to see their machine. (The depth pass is a `StandardMaterial3D`, not a shader of
@@ -80,7 +84,7 @@ blender -b -P tools/render_lineup.py -- /tmp/lineup.png 2 3 4 5 10 11 12 13   # 
 
 ## Architecture
 
-- `mod_main.gd` registers ONE screwdriver object, `xenu.tardis:sonic_screwdriver` (**permanent**: written into
+- `mod_main.gd` registers ONE screwdriver object, `xargon.tardis:sonic_screwdriver` (**permanent**: written into
   save slots), whose Doctors (`screwdriver_models.gd`, ids "2".."13") are its `variants`: the row is held to
   choose, the id reaches the object as `model_variant` metadata before it enters the room and RetroXR saves
   it (generic, in `ScenePersistence.serialize_node`). **This needs a RetroXR change** (SpawnCatalog.objects
@@ -130,7 +134,7 @@ blender -b -P tools/render_lineup.py -- /tmp/lineup.png 2 3 4 5 10 11 12 13   # 
   measures to a collider's origin, from the floor a 2.3 m box is 40 degrees below where the hand points.
 - `tools/convert_tardis.py` builds the TARDIS GLB (door leaf split off by a planes cut at its four edges: `--leaf-*`).
   Entering the TARDIS (console room) is not built; `Tardis.entry` keeps where the player stood.
-- Console rooms (`console_rooms.gd`: one per interior, room id `xenu.tardis:console_<id>`, permanent; **the default is
+- Console rooms (`console_rooms.gd`: one per interior, room id `xargon.tardis:console_<id>`, permanent; **the default is
   "1", the 1st Doctor's**: the 10th's needs work. The table row has `scale`, `console` (radius, height), `door_light`,
   and `lights(id)` has each room's lights from photographs of the sets: the 10th is DARK, lit by amber roundels, a cyan
   rotor and console, the 1st is bright white with the roundels lit white. Each scene has its own Environment):
@@ -211,10 +215,10 @@ used on the site (the user's recollection, unverified: read its page); other mod
   `ray_floor_preview_default`). `tardis.gd` still named it, so the whole script did not compile and the summon's `instantiate()` gave
   nothing. Fixed: the TARDIS sets `ray_floor_preview_default = true` (guarded: an older RetroXR has no such property).
 - The summon measures the floor with a ray under the head (`TardisSummon.ground_y`) instead of trusting the XR origin's height, prints
-  `[xenu.tardis] landing: ...` with why spots failed (blocked / floor / view) to the log (logcat tag `godot`: `adb logcat -d | grep xenu.tardis`),
+  `[xargon.tardis] landing: ...` with why spots failed (blocked / floor / view) to the log (logcat tag `godot`: `adb logcat -d | grep xargon.tardis`),
   and says so if the scene did not build. The user's `user://` on the Quest is not readable by adb (no `run-as`): logcat is the way.
 - RetroXR now has a real `VRDoor`: `tardis_tests` sets `Tardis.door_script_path = NO_VR_DOOR` by default (the button door), the VRDoor case sets the fake.
-- `RetroXR/mods/` is git-ignored and was missing: `ln -s ~/gits/retroxr-mod-tardis ~/gits/RetroXR-xargon/RetroXR/mods/xenu.tardis` recreates it.
+- `RetroXR/mods/` is git-ignored and was missing: `ln -s ~/gits/retroxr-mod-tardis ~/gits/RetroXR-xargon/RetroXR/mods/xargon.tardis` recreates it.
 - `console_tests` now fails 5 of 71 cases on this host (door pointer in the 10th's room, floor profile at r 7.5): not looked at.
 - The door is RetroXR's own `VRDoor` (no door code of ours). Its grab is `knob` in the exterior's `leaf` row: the BLACK PULL HANDLE (x 0.032, y 1.145, found by rendering
   the GLB), not the white dot below it (y 0.945), which is the lock (`Material.005`: now painted brass and no longer lit). `UNLATCH_TURN` 0.1: VRDoor's default
@@ -237,7 +241,13 @@ used on the site (the user's recollection, unverified: read its page); other mod
   by its lamps alone (grey walls, a floor burnt white round each lamp, in a headset). `console_room_1.tscn` is now source 2, energy 0.6, and the lamps are
   weaker (0.45 / 0.25 / 0.3). Room 10 still has source 3 on purpose-by-accident: it is dark and was left alone. Not seen in a headset.
 
-- **A TARDIS is refused in a console room (2026-11-17).** The screwdriver already did nothing there, but one made from the SPAWN menu (hidden from the list
-  later; for now visible) landed. `Tardis._ready` asks `Travel.in_console_room` (`scene_manager` lets tests inject a fake) and `_refuse()`s: no model,
+- **A TARDIS is refused in a console room (2026-11-17).** The screwdriver already did nothing there, but one made from the SPAWN menu (it has no menu row since 2026-12-08;
+  a slot or another mod can still make one) landed. `Tardis._ready` asks `Travel.in_console_room` (`scene_manager` lets tests inject a fake) and `_refuse()`s: no model,
   no landing, `TardisSummon.refuse` plays only the fizzle (the last sound of `fail`) at once, and the node frees itself. It also clears a TARDIS a slot
   saved there by the old build.
+
+- **The door's handle cannot be taken while the TARDIS is not SOLID (2026-12-08).** `Tardis._set_door_live` takes the VRDoor's `knob`, `hinge` (and a crash `bar`)
+  off the pointable layer (`collision_layer` kept in meta `xargon_tardis_layer`), stops their `monitoring` and sets PokeWake's `poke_wake_off`; `_begin` does it for
+  both the landing and the take-off, and the end of the landing gives it all back. `fake_vr_door.gd` has a `knob` and a `hinge` for the case in `tardis_tests`.
+- **The TARDIS has no SPAWN menu row (2026-12-08).** `register_object(TARDIS_TYPE, TARDIS_SCENE)` with no menu: it is saved and restored like any object, and only the
+  screwdriver calls it (`TardisSummon.summon` loads the scene itself).
