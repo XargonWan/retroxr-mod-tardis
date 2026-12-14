@@ -66,7 +66,7 @@ func _manifest() -> void:
 	_check(str(m.get("entry", "")) == "res://mods/xargon.tardis/mod_main.gd", "mod.json entry")
 	_check(int(m.get("api_version", 0)) == 1, "mod.json api_version")
 	_check(m.get("claims", ["x"]) == [], "mod claims nothing outside its folder")
-	_check(str(m.get("description", "")).contains("Shift + click") and str(m.get("description", "")).contains("trigger"),
+	_check(str(m.get("description", "")).contains("left click") and str(m.get("description", "")).contains("trigger"),
 		"the mod's description tells how to use the screwdriver on a desktop and in a headset")
 
 
@@ -111,8 +111,8 @@ func _spawn_default() -> void:
 		by_id[r[0]] = r
 	var desk: Array = by_id.get(&"sonic_use_desktop", [])
 	var vr: Array = by_id.get(&"sonic_use_vr", [])
-	_check(not desk.is_empty() and desk[2] == ["keyboard_shift_outline", "mouse_left_outline"] and int(desk[1]) == HeldHint.PLATFORM_DESKTOP,
-		"the hint over a held screwdriver says Shift + click on a desktop")
+	_check(not desk.is_empty() and desk[2] == ["mouse_left_outline"] and int(desk[1]) == HeldHint.PLATFORM_DESKTOP,
+		"the hint over a held screwdriver says left click on a desktop")
 	_check(not vr.is_empty() and (vr[2] as Array)[0] == "quest_button_{ax}_outline" and int(vr[1]) == HeldHint.PLATFORM_VR and str(vr[3]).contains("trigger")
 		and by_id.has(&"sonic_remote_desktop") and by_id.has(&"sonic_remote_vr"),
 		"and the A / X button or the trigger in a headset, and what it does aimed at something")
@@ -286,6 +286,19 @@ func _remote_control() -> void:
 	sd.end_use()
 	dev.cells = [{"id": "power", "glyph": "power", "col": 0, "row": 0, "span": 3}]
 
+	dev.cells.append({"id": "mute", "glyph": "mute", "col": 0, "row": 1})
+	sd.advance(0.1)
+	_check(sd._grid._menu.visible, "aim alone shows the device grid")
+	sd._grid._move_grid(0, 1)
+	sd._grid._activate_selected()
+	_check(dev.presses == ["mute"], "the grid sends the selected non-power command")
+	dev.presses.clear()
+	dev.power_enabled = false
+	sd.advance(0.1)
+	sd._grid._activate_selected()
+	_check(dev.presses.is_empty(), "disabled cells ignore confirm")
+	dev.power_enabled = true
+
 	# A wall between: it is not aimed at.
 	var wall := StaticBody3D.new()
 	wall.collision_layer = 1
@@ -301,6 +314,7 @@ func _remote_control() -> void:
 	sd.advance(0.1)
 	sd.advance(2.0)
 	_check(dev.presses.is_empty() and dev.outlined == false, "behind a wall: not aimed at")
+	_check(not sd._grid._menu.visible, "losing sight hides the grid")
 	sd.end_use()
 	wall.free()
 
@@ -319,7 +333,7 @@ func _remote_control() -> void:
 	calls.clear()
 	sd.begin_use()
 	sd.advance(3.0)
-	_check(sd.is_active() and fired.size() == 3 and calls.size() == 1, "pointing at nothing for 3 s: it hums, and calls the TARDIS once")
+	_check(sd.is_active() and fired.size() == 4 and calls.size() == 1, "pointing at nothing for 3 s: it hums, and calls the TARDIS once")
 	sd.end_use()
 	sd.queue_free()
 	await get_tree().process_frame

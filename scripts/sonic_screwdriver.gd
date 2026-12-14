@@ -1,6 +1,6 @@
 ## SonicScrewdriver -- the Doctor's sonic screwdriver, a pickable you hold in your hand.
 ##
-## While it is held, pressing A (X on the left hand) -- or the trigger, or Shift + click on a
+## While it is held, pressing A (X on the left hand) -- or the trigger, or left click on a
 ## desktop, which is what RetroXR calls "using" a prop -- makes it hum for as long as the
 ## button is down, and lights its LED if the model has one in the show's canon. Letting go
 ## stops both. Putting it down while it hums stops it too.
@@ -24,7 +24,7 @@
 ## what it finds there (it looks again after this _ready, deferred).
 ##
 ## What it tells the player: RetroXR floats a hint over a held object (HeldHint) with the verbs that are not
-## obvious. Using the screwdriver is one of them, and it is not the same on a desktop (Shift + left click, held:
+## obvious. Using the screwdriver is one of them, and it is not the same on a desktop (left click, held:
 ## what RetroXR calls "using" a held prop, DesktopPickup) as in a headset (A, X on the left hand, or the trigger).
 ##
 ## Which Doctor's it is: the `model_variant` metadata the SPAWN menu (or a save slot) gave it before it
@@ -32,6 +32,7 @@
 ## does not know, is the 10th Doctor's.
 extends XRToolsPickable
 
+const RemoteGrid := preload("res://mods/xargon.tardis/scripts/sonic_remote.gd")
 const Models := preload("res://mods/xargon.tardis/scripts/screwdriver_models.gd")
 const Assets := preload("res://mods/xargon.tardis/scripts/mod_assets.gd")
 const Summon := preload("res://mods/xargon.tardis/scripts/tardis_summon.gd")
@@ -79,6 +80,17 @@ var summon_handler := Callable()
 ## Which model it wears (a key of Models.MODELS), after the fallback to the default.
 var model_id := Models.DEFAULT_ID
 
+# Keep DesktopPickup's wheel, ray placement and catch gesture. Only a
+# caught screwdriver owns left click, like a handheld remote.
+var desktop_fps_snap := false
+var desktop_shift_drop: bool:
+	get:
+		return _desktop_hold() and not _on_desktop_ray()
+var _desktop_down := false
+var _tip_z := TIP.z
+var _rest_pose: Array[Transform3D] = []
+var _desktop_pose := false
+var _aim_hit := Vector3.ZERO
 var _active := false
 var _trigger_down := false
 ## What the object's menu titles itself (ObjectOptionsPanel reads `display_name`; without it, the node's name: "SonicScrewdriver").
@@ -92,6 +104,8 @@ var _led_mat: StandardMaterial3D = null
 var _led_off_color := Color.WHITE
 var _led_on_color := Color.WHITE
 var _sound: AudioStreamPlayer3D = null
+var _grid: RemoteGrid
+var _menu_press := false
 var _aimed: Node3D = null
 var _logged_hold := false
 var _aim_time := 0.0
@@ -121,13 +135,13 @@ func _teach_verbs() -> void:
 	if _hint == null:
 		return
 	var vr_use: Array = ["quest_button_{ax}_outline"]
-	_hint.add_row(USE_DESKTOP, HeldHint.PLATFORM_DESKTOP, ["keyboard_shift_outline", "mouse_left_outline"],
+	_hint.add_row(USE_DESKTOP, HeldHint.PLATFORM_DESKTOP, ["mouse_left_outline"],
 		"Hold {g} to use it: it hums and lights up", HeldHint.WHEN_HELD)
 	_hint.add_row(USE_VR, HeldHint.PLATFORM_VR, vr_use, "Hold {g}, or the trigger, to use it: it hums and lights up", HeldHint.WHEN_HELD)
-	_hint.add_row(REMOTE_DESKTOP, HeldHint.PLATFORM_DESKTOP, ["keyboard_shift_outline", "mouse_left_outline"],
-		"Hold {g} for a second on a device or the TARDIS to switch it, on nothing to call the TARDIS", HeldHint.WHEN_HELD)
+	_hint.add_row(REMOTE_DESKTOP, HeldHint.PLATFORM_DESKTOP, ["mouse_left_outline"],
+		"Aim and use arrows + Enter. Hold {g} for power, or aim away to call the TARDIS", HeldHint.WHEN_HELD)
 	_hint.add_row(REMOTE_VR, HeldHint.PLATFORM_VR, vr_use,
-		"Hold {g} for a second on a device or the TARDIS to switch it, on nothing to call the TARDIS", HeldHint.WHEN_HELD)
+		"Aim and use the stick + {g}. Hold trigger for power, or aim away to call the TARDIS", HeldHint.WHEN_HELD)
 
 
 ## The verb was used: HeldHint stops showing a row that has been learned.
@@ -154,6 +168,55 @@ func end_use() -> void:
 	_set_active(false)
 
 
+func wants_ray_handoff() -> bool:
+	return not is_instance_valid(_aimed)
+
+
+func _on_desktop_ray() -> bool:
+	var by := get_picked_up_by()
+	if by == null or not by.is_in_group("desktop_hand"):
+		return false
+	var pickup := by.get_parent()
+	return pickup != null and pickup.has_method("on_ray") and bool(pickup.call("on_ray"))
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_picked_up() or not event is InputEventMouseButton:
+		return
+	var mouse := event as InputEventMouseButton
+	var hand := get_picked_up_by()
+	if hand == null or not hand.is_in_group("desktop_hand") or _on_desktop_ray():
+		return
+	if mouse.button_index != MOUSE_BUTTON_LEFT or mouse.shift_pressed:
+		return
+	_desktop_down = mouse.pressed
+	get_viewport().set_input_as_handled()
+
+
+func _desktop_hold() -> bool:
+	var by := get_picked_up_by()
+	return by != null and (by.is_in_group("desktop_hand") or (not get_viewport().use_xr and get_picked_up_by_controller() == null))
+
+
+# Centre the
+# visible grip below it, leaving the pickup driver and VR transforms alone.
+func _pose_for_camera(on: bool) -> void:
+	if not on and not _desktop_pose:
+		return
+	_desktop_pose = on
+	var pose := Transform3D.IDENTITY
+	if on:
+		var camera := get_viewport().get_camera_3d()
+		var grip := camera.global_transform * Vector3(0, -0.19, -0.42)
+		var aim := _aim_hit
+		if camera.to_local(aim).z > -0.65:
+			aim = camera.global_transform * Vector3(0, 0, -0.65)
+		var facing := Basis.looking_at(aim - grip, camera.global_basis.y)
+		pose = global_transform.affine_inverse() * Transform3D(facing, grip)
+	for i in _model_meshes.size():
+		_model_meshes[i].transform = pose * _rest_pose[i]
+
+
 func _process(delta: float) -> void:
 	if not is_picked_up():
 		return
@@ -163,19 +226,48 @@ func _process(delta: float) -> void:
 		_logged_hold = true
 		print("[xargon.tardis] screwdriver held in a headset: its tip is %.0f degrees off the hand's forward" % rad_to_deg((-global_transform.basis.z).angle_to(-ctrl.global_transform.basis.z)))
 	var a_down := ctrl != null and ctrl.get_float("ax_button") > BUTTON_THRESHOLD
-	_set_active(_trigger_down or a_down)
-	advance(delta)
+	_desktop_down = _desktop_down and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	if _on_desktop_ray():
+		_desktop_down = false
+		_trigger_down = false
+		_set_active(false)
+		_pose_for_camera(false)
+		if _aimed != null:
+			_set_aimed(null)
+		if _grid != null:
+			_grid.follow(null, null, false)
+		return
+	_advance_aim(delta, _scan_target(), a_down)
 
 
 ## One step of the remote part: find what the tip points at (whenever it is held, so the device wears the remote's
 ## outline as soon as it is aimed at, not only while the button is down), and, with the button down, switch it once it
 ## has been aimed at for TARGET_HOLD seconds. _process calls it; the tests call it with the time they want.
 func advance(delta: float) -> void:
-	var device := _scan_target()
+	_advance_aim(delta, _scan_target(), false, false)
+
+
+func _advance_aim(delta: float, device: Node3D, a_down: bool, live_input := true) -> void:
+	# The TARDIS uses the sonic hold to dematerialize, never the TV grid.
+	var target := device if device != null and not device.is_in_group(&"xargon_tardis") else null
+	if live_input:
+		# A/X confirms once. Keep it reserved until release even if the ray slips.
+		_menu_press = a_down and (_menu_press or target != null)
+		_set_active(_desktop_down or _trigger_down or (a_down and not _menu_press))
 	if device != _aimed:
 		_set_aimed(device)
 		_aim_time = 0.0
 		_fired = false
+	var desktop := _desktop_hold()
+	_pose_for_camera(desktop and get_viewport().get_camera_3d() != null)
+	if target != null and _grid == null:
+		_grid = RemoteGrid.new()
+		add_child(_grid)
+		_grid.activated.connect(func(pressed_device: Node3D) -> void:
+			_note_used(true)
+			remote_fired.emit(pressed_device))
+	if _grid != null:
+		_grid.follow(target, get_picked_up_by_controller(), desktop)
 	if not _active:
 		_aim_time = 0.0  # the hold counts from the press, without a break
 		_fired = false
@@ -219,7 +311,12 @@ func _on_action_released(_p: Variant) -> void:
 
 
 func _on_dropped(_p: Variant) -> void:
+	_pose_for_camera(false)
+	_desktop_down = false
 	_logged_hold = false
+	_menu_press = false
+	if _grid != null:
+		_grid.follow(null, null, false)
 	_trigger_down = false
 	set_process(false)
 	_set_active(false)
@@ -282,13 +379,12 @@ static func _highlight(device: Node3D, on: bool) -> void:
 ## What the tip points at: on a desktop the crosshair's ray (a mouse has no hand to aim with), in VR
 ## a cone from the tip, as the TV remote does.
 func _scan_target() -> Node3D:
-	var by := get_picked_up_by()
-	if by != null and by.is_in_group("desktop_hand"):
+	if _desktop_hold():
 		var cam := get_viewport().get_camera_3d()
 		if not is_instance_valid(cam):
 			return null
 		return _ray_device(cam.global_position, -cam.global_transform.basis.z)
-	var tip := global_transform * TIP
+	var tip := global_transform * Vector3(0, 0, _tip_z)
 	var found := _cone_device(tip, -global_transform.basis.z)
 	if found != null:
 		return found
@@ -324,15 +420,20 @@ func _ray_device(from: Vector3, dir: Vector3) -> Node3D:
 	q.collision_mask = POINTABLE_MASK
 	q.exclude = _own_rids()
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
-	return null if hit.is_empty() else RemoteTarget.of(hit["collider"] as Node)
+	_aim_hit = hit.get("position", from + dir * 2.0)
+	var found := RemoteTarget.of(hit["collider"] as Node) if not hit.is_empty() else null
+	if found == null and hit.is_empty():
+		# A narrow miss near the edge of a remote receiver.
+		found = _cone_device(from, dir, 4.0)
+	return found
 
 
 ## The device nearest the cone's centre, in range, with a clear line to it. This is TVRemote._cone_pick as RetroXR has it
 ## now: the devices are walked off RemoteTarget's group (a sphere query returns at most so many shapes, and every key in a
 ## room is on the pointable layer, so a device past the cap was never seen), aimed at their IR window when they name one
 ## (RemoteTarget.receiver; a remote behind that window's face does not reach it), else at their pointable bodies.
-func _cone_device(from: Vector3, dir: Vector3) -> Node3D:
-	var min_dp := cos(deg_to_rad(TARGET_CONE_DEG))
+func _cone_device(from: Vector3, dir: Vector3, angle := TARGET_CONE_DEG) -> Node3D:
+	var min_dp := cos(deg_to_rad(angle))
 	var near: Array[Dictionary] = []
 	for node: Node in get_tree().get_nodes_in_group(RemoteTarget.GROUP):
 		var dev := node as Node3D
@@ -406,8 +507,13 @@ func _build_model() -> void:
 		push_warning("[xargon.tardis] cannot read %s: the screwdriver has no model" % Models.glb_of(model_id))
 		return
 	var adopted := Assets.adopt_meshes(_model, self)
+	_tip_z = 0.0
 	for mesh: Variant in adopted.values():
-		_model_meshes.append(mesh as MeshInstance3D)
+		var part := mesh as MeshInstance3D
+		_model_meshes.append(part)
+		_rest_pose.append(part.transform)
+		var bounds := part.transform * part.get_aabb()
+		_tip_z = minf(_tip_z, bounds.position.z)
 	_model = null
 	_apply_look(row)
 	if bool(row["led"]):
@@ -429,6 +535,7 @@ func set_model(id: String) -> void:
 		if is_instance_valid(mi):
 			remove_child(mi)
 			mi.queue_free()
+	_rest_pose.clear()
 	_model_meshes.clear()
 	_led = null
 	_led_mat = null

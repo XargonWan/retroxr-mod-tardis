@@ -39,3 +39,7 @@ func remote_activate(id: String) -> void:
 
 func remote_cell_enabled(_id: String) -> bool:
 	return power_enabled
+
+
+func remote_layout_key() -> int:
+	return cells.hash()

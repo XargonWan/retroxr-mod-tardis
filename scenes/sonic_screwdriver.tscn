@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://mods/xargon.tardis/scripts/sonic_screwdriver.gd" id="1_driver"]
 [ext_resource type="Script" path="res://Scripts/Objects/highlights/pickable_highlight.gd" id="2_highlight"]
+
+[ext_resource type="Script" path="res://addons/godot-xr-tools/objects/grab_points/grab_point.gd" id="3_grip"]
 
 ; A 17 cm capsule along the screwdriver's length (Z), centred between its base (+0.065) and its tip
 ; (-0.105): the model's origin is the grip (see tools/convert_screwdriver.py).
@@ -38,3 +40,7 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PointerArea"]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.02)
 shape = SubResource("Shape_pointer")
+
+[node name="GrabPoint" type="Marker3D" parent="."]
+visible = false
+script = ExtResource("3_grip")

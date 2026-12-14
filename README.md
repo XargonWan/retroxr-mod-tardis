@@ -24,13 +24,14 @@ One row on SPAWN > Objects, "Sonic Screwdriver". Pressed it spawns the 10th Doct
 asks for its colour. That needs the RetroXR patch in `tools/retroxr-mod-object-variants.patch` (`git apply` it in RetroXR);
 a RetroXR without it offers the 10th Doctor's alone.
 
-Pick it up and hold **A** (X on the left hand), or the trigger, or on a desktop Shift + left click. A hint floats over it
+Pick it up and hold **A** (X on the left hand), or the trigger, or on a desktop left click. A hint floats over it
 while you hold it and says so. It hums for as long as the button is down, and its light comes on if its Doctor's has one in the
 show (10th: blue tip, 11th: green, 13th: amber crystal).
 
-It is also a remote: aim it at (the device wears an outline as soon as it is aimed at) and keep it pointed at a TV, a VCR or any other device the TV remote drives, button down, for about a second
-without a break, and it presses that device's power key (on, or off). The device is outlined while aimed at. Pointing at nothing
-it just hums.
+On desktop, scroll down to bring the screwdriver closer and catch it in hand. Scroll up to move it back out. The remote works while caught. Shift + left click drops it from the hand. Aim at a TV, VCR or any remote-compatible device to see its button grid.
+Use the arrow keys and Enter on desktop, or the thumbstick and A/X or stick click in VR.
+Hold the trigger (left click on desktop) for 0.9 seconds for power.
+Aim away from devices and hold use to call the TARDIS.
 
 ## Installing
 
@@ -95,8 +96,7 @@ room, and falls back to its default room if this mod is gone); the way out is th
 Its room is registered as a secret one (`hidden`) but RetroXR cannot hide a mod's room yet, so for now
 it is a card in the SCENE tab too.
 
-Built: the eight screwdrivers (spawn, hold, hum, light), the screwdriver as a remote (a second on a device
-= its power key), the pack.
+Built: the eight screwdrivers (spawn, hold, hum, light), the screwdriver as a remote (device menus and a power shortcut), the pack.
 the TARDIS exterior (summon, materialise, handle, door, send away), the 1st and 10th Doctors' console rooms with
 their doors, console menu and settings.
 Not built: hiding the
